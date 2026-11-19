@@ -113,3 +113,5 @@ Proxy 应在部署交易中通过 constructor `_data` 原子执行 `initialize`�
 - [ERC-7201 Namespaced Storage Layout](https://eips.ethereum.org/EIPS/eip-7201)
 - [OpenZeppelin 5.x Proxy API](https://docs.openzeppelin.com/contracts/5.x/api/proxy)
 - [OpenZeppelin：Writing Upgradeable Contracts](https://docs.openzeppelin.com/upgrades-plugins/writing-upgradeable)
+
+可运行演练：[初始化、UUPS 升级与旧状态保留](S-SOLID-13-upgrade-release-rehearsal.md)。

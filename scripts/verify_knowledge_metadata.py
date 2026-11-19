@@ -112,6 +112,32 @@ def main() -> None:
         for _, _, item in rows
         if item.get("status") == "published" and item.get("file")
     )
+    # Navigation is presentation-only: every article has one owner and every
+    # generated domain remains consistent with the shared classification.
+    domains = yaml.safe_load((TOPICS_DIR / "_meta/navigation.yaml").read_text(encoding="utf-8"))["domains"]
+    check_unique("navigation domain keys", [domain["key"] for domain in domains], errors)
+    check_unique("navigation domain titles", [domain["title"] for domain in domains], errors)
+    check_unique("navigation modules", [module for domain in domains for module in domain["modules"]], errors)
+    for directory in module_counts:
+        owners = [domain["title"] for domain in domains for module in domain["modules"]
+                  if directory == module or directory.startswith(module + "/")]
+        if len(owners) != 1:
+            errors.append(f"{directory} 必须且只能归属一个工程领域，实际为 {owners}")
+    catalog_text = (ROOT / "docs/topic-catalog.md").read_text(encoding="utf-8")
+    for domain in domains:
+        expected = sum(count for directory, count in module_counts.items() if any(
+            directory == module or directory.startswith(module + "/") for module in domain["modules"]))
+        if f'## {domain["title"]}（{expected} 篇）' not in catalog_text:
+            errors.append(f'专题索引的 {domain["title"]} 缺失或篇数不一致')
+        for module in domain["modules"]:
+            if not any(directory == module or directory.startswith(module + "/") for directory in module_counts):
+                errors.append(f'导航模块 {module} 没有已发布正文')
+        for link in domain["links"]:
+            if not (ROOT / "docs" / link["file"]).is_file():
+                errors.append(f'首页领域链接不存在: {link["file"]}')
+    pages = yaml.safe_load((TOPICS_DIR / ".pages").read_text(encoding="utf-8"))
+    if pages["nav"] != [{domain["title"]: domain["modules"]} for domain in domains]:
+        errors.append("侧栏导航与 navigation.yaml 不一致，请运行 generate_nav_pages.py")
     for directory, expected in module_counts.items():
         index = TOPICS_DIR / directory / "index.md"
         if index.exists():

@@ -1,5 +1,5 @@
 site_name: 知序 · Go · Agent · Web3 工程知识库
-site_description: Go 生产工程、Web3 链上基建与资金链路、AI/Crypto Agent 控制面与量化交易工程的开源知识库（257 篇）
+site_description: 后端与系统工程、智能合约与协议开发、Web3 基础设施、交易与资金系统、AI 应用与 Agent 工程的开源知识库（263 篇）
 site_url: https://knowledgebase.wenyiapp.cn/
 repo_url: https://github.com/twodog-tt/Golang-development-manual
 repo_name: twodog-tt/Golang-development-manual
@@ -206,6 +206,12 @@ plugins:
         interview/13-solidity-contracts/S-SOLID-06-testing-audit.md: topics/13-solidity-contracts/S-SOLID-06-testing-audit.md
         interview/13-solidity-contracts/S-SOLID-07-defi-patterns.md: topics/13-solidity-contracts/S-SOLID-07-defi-patterns.md
         interview/13-solidity-contracts/S-SOLID-08-contract-go-boundary.md: topics/13-solidity-contracts/S-SOLID-08-contract-go-boundary.md
+        interview/13-solidity-contracts/S-SOLID-09-foundry-project-delivery.md: topics/13-solidity-contracts/S-SOLID-09-foundry-project-delivery.md
+        interview/13-solidity-contracts/S-SOLID-10-signature-authorization.md: topics/13-solidity-contracts/S-SOLID-10-signature-authorization.md
+        interview/13-solidity-contracts/S-SOLID-11-access-control-governance.md: topics/13-solidity-contracts/S-SOLID-11-access-control-governance.md
+        interview/13-solidity-contracts/S-SOLID-12-protocol-accounting-invariants.md: topics/13-solidity-contracts/S-SOLID-12-protocol-accounting-invariants.md
+        interview/13-solidity-contracts/S-SOLID-13-upgrade-release-rehearsal.md: topics/13-solidity-contracts/S-SOLID-13-upgrade-release-rehearsal.md
+        interview/13-solidity-contracts/S-SOLID-14-escrow-settlement-lab.md: topics/13-solidity-contracts/S-SOLID-14-escrow-settlement-lab.md
         interview/13-solidity-contracts/index.md: topics/13-solidity-contracts/index.md
         interview/14-dex-cex-engineering/S-EXCH-01-cex-matching-engine.md: topics/14-dex-cex-engineering/S-EXCH-01-cex-matching-engine.md
         interview/14-dex-cex-engineering/S-EXCH-02-deposit-withdraw-wallet.md: topics/14-dex-cex-engineering/S-EXCH-02-deposit-withdraw-wallet.md

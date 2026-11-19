@@ -6,7 +6,7 @@
 > [领域能力优先级与证据标签](topics/_meta/role-priority-matrix.md) ·
 > 代码映射：[topics/_meta/mapping.md](topics/_meta/mapping.md)
 
-## 知识库覆盖范围（257 篇）
+## 知识库覆盖范围（263 篇）
 
 | 模块 | 篇数 | 说明 |
 |------|------|------|
@@ -25,7 +25,7 @@
 | 19 节点、RPC 与 Staking | 12 | EL/CL、RPC HA、canonical merge、trace、ClickHouse/lakehouse、在线 SDK |
 | 20 协议、共识与安全 | 5 | 经典 vs 链上共识、PoS/BFT、fork choice、PeerDAS、状态迁移 |
 | 21 Web3 安全工程 | 4 | 威胁模型、signer fencing、SBOM/provenance、事件响应 |
-| 13 Solidity 与合约 | 8 | 安全、ERC、Proxy、DeFi |
+| 13 Solidity 与合约 | 14 | Solidity、签名权限、协议会计、Foundry、托管实战与升级演练 |
 | 14 DEX / CEX / 预测市场 | 32 | AMM/Uniswap/Pancake、Staking/Farm、DEX TL 白板、撮合/WAL、预测市场 |
 | 15 微服务（交易所场景） | 6 | 服务拆分、gRPC、数据隔离、网关、事件总线 |
 | 22 量化交易工程 | 8 | 行情与点时数据、统计验证、回测、OMS/EMS、组合风控、做市与生产恢复 |

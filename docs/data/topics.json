@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "generated_at": "2026-11-08T06:34:19Z",
-  "count": 257,
+  "generated_at": "2026-11-19T08:01:06Z",
+  "count": 263,
   "roles": [
     {
       "key": "senior_go_backend",
@@ -6358,7 +6358,7 @@
       },
       "evidence": {
         "basis": "source_anchored",
-        "reproducibility": "illustrative_artifact",
+        "reproducibility": "deterministic_test",
         "volatility": "version_sensitive",
         "reviewed_at": "2026-08-13"
       }
@@ -6413,6 +6413,162 @@
         "reproducibility": "illustrative_artifact",
         "volatility": "version_sensitive",
         "reviewed_at": "2026-08-13"
+      }
+    },
+    {
+      "id": "S-SOLID-09",
+      "title": "Foundry 合约项目：构建、测试、部署与交付",
+      "frequency": 5,
+      "module": "13 Solidity 与合约",
+      "module_key": "solidity_contracts",
+      "resume_focus": false,
+      "url": "topics/13-solidity-contracts/S-SOLID-09-foundry-project-delivery/",
+      "prompt": "合约交付的单位是**源码、依赖、编译配置、部署交易与权限状态**的组合。源码相同不保证字节码相同； 测试通过也不代表部署到了正确网络、正确地址或正确管理员。本专题从项目结构走到本地部署复核。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "integration_harness",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-19"
+      }
+    },
+    {
+      "id": "S-SOLID-10",
+      "title": "合约签名授权：EIP-712、Nonce、Permit 与撤销",
+      "frequency": 5,
+      "module": "13 Solidity 与合约",
+      "module_key": "solidity_contracts",
+      "resume_focus": false,
+      "url": "topics/13-solidity-contracts/S-SOLID-10-signature-authorization/",
+      "prompt": "签名证明某个签名者授权了**明确的业务动作**；它不自动证明动作未过期、未撤销或尚未执行。 EIP-712 提供结构化编码和域分离，防重放仍由合约状态实现。授权签名、交易签名和 Token Permit 是三种不同职责。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "deterministic_test",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-19"
+      }
+    },
+    {
+      "id": "S-SOLID-11",
+      "title": "合约权限治理：角色、多签、时间锁与应急退出",
+      "frequency": 5,
+      "module": "13 Solidity 与合约",
+      "module_key": "solidity_contracts",
+      "resume_focus": false,
+      "url": "topics/13-solidity-contracts/S-SOLID-11-access-control-governance/",
+      "prompt": "权限设计要回答：谁能改变规则、谁能触碰资产、变更多久生效、密钥丢失后如何恢复。 `onlyOwner` 只限制调用者；多签降低单钥风险，时间锁提供变更观察窗口，退出规则保护用户。 三者解决不同问题，不能互相替代。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "deterministic_test",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-19"
+      }
+    },
+    {
+      "id": "S-SOLID-12",
+      "title": "协议会计与不变量：托管负债、ERC-4626 与舍入",
+      "frequency": 5,
+      "module": "13 Solidity 与合约",
+      "module_key": "solidity_contracts",
+      "resume_focus": false,
+      "url": "topics/13-solidity-contracts/S-SOLID-12-protocol-accounting-invariants/",
+      "prompt": "合约余额不是用户账本。托管协议要保证资产覆盖未结清负债；份额协议还要定义资产和份额的兑换规则、舍入方向与损失承担。 不变量测试应针对这些经济性质，而不是仅重复函数内部计算。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "deterministic_test",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-19"
+      }
+    },
+    {
+      "id": "S-SOLID-13",
+      "title": "合约升级演练：初始化、存储兼容与发布复核",
+      "frequency": 5,
+      "module": "13 Solidity 与合约",
+      "module_key": "solidity_contracts",
+      "resume_focus": false,
+      "url": "topics/13-solidity-contracts/S-SOLID-13-upgrade-release-rehearsal/",
+      "prompt": "可升级合约通常保留代理地址和状态，通过新实现改变执行逻辑。安全升级同时要求初始化正确、 存储兼容、升级授权成立以及新旧业务语义兼容。升级不是数据库回滚，旧实现也未必能理解升级后的状态。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "deterministic_test",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-19"
+      }
+    },
+    {
+      "id": "S-SOLID-14",
+      "title": "智能合约实战：资金托管、签名结算与超时退款",
+      "frequency": 5,
+      "module": "13 Solidity 与合约",
+      "module_key": "solidity_contracts",
+      "resume_focus": false,
+      "url": "topics/13-solidity-contracts/S-SOLID-14-escrow-settlement-lab/",
+      "prompt": "本项目让原生资产先进入托管，再由付款人签名授权给固定收款人；到期仍未结算时，付款人可以退款。 每个 ID 只能进入一个终态，资产始终覆盖未结清本金。管理员可以暂停新业务，却不能替用户改收款人或提走本金。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "integration_harness",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-19"
       }
     },
     {

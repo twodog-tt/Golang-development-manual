@@ -90,6 +90,8 @@
 | S-EXCH-32 | [DeFi 协议接入实战：Uniswap V2 报价、授权、执行与事件核对](../14-dex-cex-engineering/S-EXCH-32-defi-protocol-integration-lab.md) | `examples/onchain-execution/` | Anvil / Uniswap V2 / PostgreSQL 集成故障验证 |
 | S-PAY-08～11 / S-NODE-11～12 / S-EXCH-32 | [支付到 DeFi 端到端](../18-web3-payments-stablecoin/S-PAY-08-temporal-money-workflows.md#payment-e2e) | `examples/stablecoin-ops/e2e/` | 独立数据库、实际本地收款与兑换、跨资产过账、重组顺序冲正 |
 
+| S-SOLID-06 / 09～14 | [智能合约开发与托管实战](../13-solidity-contracts/index.md) | `examples/contract-engineering/` | Foundry 单测/fuzz/不变量、EOA/ERC-1271、ERC-4626、UUPS 与 Anvil 部署/充值/退款 |
+
 ## 使用方式
 
 1. 阅读 `docs/topics/` 下对应 Markdown。

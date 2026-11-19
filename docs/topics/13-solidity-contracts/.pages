@@ -10,3 +10,9 @@ nav:
   - "Foundry 测试与审计清单": S-SOLID-06-testing-audit.md
   - "DeFi 合约模式：AMM / Oracle / 闪电贷": S-SOLID-07-defi-patterns.md
   - "合约与 Go 后端架构边界": S-SOLID-08-contract-go-boundary.md
+  - "Foundry 项目与交付": S-SOLID-09-foundry-project-delivery.md
+  - "签名授权 / Nonce / Permit": S-SOLID-10-signature-authorization.md
+  - "权限 / 多签 / 时间锁": S-SOLID-11-access-control-governance.md
+  - "协议会计 / ERC-4626 / 舍入": S-SOLID-12-protocol-accounting-invariants.md
+  - "初始化 / 升级 / 发布复核": S-SOLID-13-upgrade-release-rehearsal.md
+  - "资金托管与签名结算实战": S-SOLID-14-escrow-settlement-lab.md

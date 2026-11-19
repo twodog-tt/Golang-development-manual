@@ -1,0 +1,73 @@
+# 首页、侧栏、专题索引与 README 共用的工程领域；仅改变归属，不移动正文。
+domains:
+  - key: backend
+    title: 后端与系统工程
+    label: BACKEND
+    description: Go、网络、数据库、分布式系统与云原生，构建可恢复的生产系统。
+    modules:
+      - 01-runtime-concurrency
+      - 02-memory-gc
+      - 16-go-production-engineering
+      - 08-coding-senior
+      - 06-network-governance
+      - middleware
+      - 03-system-design
+      - 09-cloud-native
+      - 11-solution-architecture
+      - 15-microservices-exchange
+      - 07-engineering-leadership
+    links:
+      - {title: Go 语言与生产工程, file: topics/16-go-production-engineering/index.md}
+      - {title: 网络、数据库与中间件, file: topics/middleware/index.md}
+      - {title: 系统设计与架构, file: topics/03-system-design/index.md}
+      - {title: 云原生与交付, file: topics/09-cloud-native/index.md}
+  - key: contracts
+    title: 智能合约与协议开发
+    label: CONTRACTS
+    description: Solidity、资产规则、签名权限、协议会计与安全测试，完成合约开发和交付。
+    modules:
+      - 13-solidity-contracts
+    links:
+      - {title: Solidity 与合约开发路线, file: topics/13-solidity-contracts/index.md}
+      - {title: Foundry 项目与交付, file: topics/13-solidity-contracts/S-SOLID-09-foundry-project-delivery.md}
+      - {title: 签名授权与防重放, file: topics/13-solidity-contracts/S-SOLID-10-signature-authorization.md}
+      - {title: 资金托管与结算实战, file: topics/13-solidity-contracts/S-SOLID-14-escrow-settlement-lab.md}
+  - key: infrastructure
+    title: Web3 基础设施
+    label: WEB3
+    description: 多链钱包、托管签名、节点、RPC、Indexer 与共识，提供可靠的链上连接。
+    modules:
+      - 12-blockchain-web3
+      - 17-multichain-wallet
+      - 19-node-rpc-staking
+      - 20-protocol-consensus-security
+      - 21-security-engineering
+    links:
+      - {title: 区块链与 EVM 基础, file: topics/12-blockchain-web3/index.md}
+      - {title: 多链钱包与托管签名, file: topics/17-multichain-wallet/index.md}
+      - {title: 节点、RPC 与 Indexer, file: topics/19-node-rpc-staking/index.md}
+      - {title: 共识与安全工程, file: topics/20-protocol-consensus-security/index.md}
+  - key: finance
+    title: 交易与资金系统
+    label: FINANCE
+    description: 交易所、量化执行、支付、账本与清结算，贯通交易和资金生命周期。
+    modules:
+      - 14-dex-cex-engineering
+      - 18-web3-payments-stablecoin
+      - 22-quant-trading-engineering
+    links:
+      - {title: CEX、DEX 与预测市场, file: topics/14-dex-cex-engineering/index.md}
+      - {title: 支付与稳定币, file: topics/18-web3-payments-stablecoin/index.md}
+      - {title: 量化交易工程, file: topics/22-quant-trading-engineering/index.md}
+      - {title: 资金链路概念地图, file: maps/exchange-funds.md}
+  - key: agents
+    title: AI 应用与 Agent 工程
+    label: AI / AGENT
+    description: 模型接入、RAG、工作流、Memory、互操作与评测，构建受控的 AI 应用。
+    modules:
+      - 10-ai-engineering
+    links:
+      - {title: AI 应用与 Agent 架构, file: topics/10-ai-engineering/index.md}
+      - {title: 工作流与人工审批, file: topics/10-ai-engineering/S-AI-09-agent-workflow-hitl-publishing.md}
+      - {title: MCP 与 A2A 互操作, file: topics/10-ai-engineering/S-AI-11-mcp-a2a-vendor-neutral-interoperability.md}
+      - {title: 评测与发布门禁, file: topics/10-ai-engineering/S-AI-15-agent-evaluation-release-gates.md}

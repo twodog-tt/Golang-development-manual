@@ -7,7 +7,7 @@ frequency: 5
 go_version: "1.22+"
 tags: [foundry, hardhat, testing, fuzz, audit, invariant]
 status: published
-code_refs: [examples/senior/erc20bind]
+code_refs: [examples/contract-engineering, examples/senior/erc20bind]
 sources:
   - https://book.getfoundry.sh/
   - https://github.com/foundry-rs/foundry
@@ -98,7 +98,9 @@ function testFuzz_Deposit(uint96 amount) public {
 
 ## 代码示例
 
-本仓库 ERC20 可用 Foundry 另建 `test/`（与 `go test` 并行）；SimpleToken 见 `examples/senior/erc20bind/contract/`。
+本仓库现有完整 Foundry 项目：`examples/contract-engineering/`。运行 `npm ci --ignore-scripts` 后执行 `forge test -vv`，覆盖单测、fuzz、handler 不变量、恶意回调和独立升级示例。
+
+[项目交付](S-SOLID-09-foundry-project-delivery.md) · [资金托管实战](S-SOLID-14-escrow-settlement-lab.md)。Go 侧 ABI 调用示例仍见 `examples/senior/erc20bind/`；本地测试不代替外部审计。
 
 ## 延伸阅读
 

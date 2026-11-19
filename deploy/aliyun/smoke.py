@@ -3,10 +3,12 @@ import argparse
 import json
 from pathlib import Path
 import re
+import yaml
 from playwright.sync_api import sync_playwright, expect
 
 ARTICLE = "/topics/18-web3-payments-stablecoin/S-PAY-07-postgresql-double-entry-ledger-lab/"
 OUTBOX = "/topics/middleware/distributed/S-DIST-06-outbox-inbox-fault-lab/"
+CONTRACT_MODULE = "/topics/13-solidity-contracts/"
 
 
 def check(base, release, output):
@@ -24,8 +26,13 @@ def check(base, release, output):
             response = page.goto("/", wait_until="networkidle")
             assert response.status == 200, "Homepage HTTP status"
             expect(page.get_by_role("heading", name="工程知识库", exact=True)).to_be_visible()
-            expected_count = json.loads(Path("docs/data/topics.json").read_text())["count"]
+            topics_data = json.loads(Path("docs/data/topics.json").read_text())
+            expected_count = topics_data["count"]
+            domains = yaml.safe_load(Path("docs/topics/_meta/navigation.yaml").read_text())["domains"]
+            domain_names = [domain["title"] for domain in domains]
+            assert len(domain_names) == 5, "Expected five engineering domains"
             expect(page.locator(".library-count")).to_contain_text(str(expected_count) + " 篇正文")
+            expect(page.locator(".library-track h2")).to_have_text(domain_names)
             manifest = context.request.get("/release-manifest.json")
             assert manifest.ok and manifest.json()["release"] == release, "Stale production release"
             page.screenshot(path=str(output / "home.png"), full_page=True)
@@ -140,6 +147,71 @@ def check(base, release, output):
                 expect(results.locator('a[href*="' + slug + '/"]').first).to_be_visible()
                 page.screenshot(path=str(output / (slug + "-search.png")))
                 query.press("Escape")
+
+            response = page.goto("/topic-catalog/", wait_until="domcontentloaded")
+            assert response.status == 200, "Catalog HTTP status"
+            expect(page.locator(".library-shelf-title")).to_have_text(domain_names)
+            for domain in domain_names:
+                expect(page.get_by_role("heading", name=re.compile(r"^" + re.escape(domain) + r"（\d+ 篇）"))).to_be_visible()
+            page.screenshot(path=str(output / "five-domain-catalog.png"), full_page=True)
+
+            contract_shelf = page.locator(".library-shelf").filter(has_text="智能合约与协议开发")
+            if not contract_shelf.locator(":scope > input").is_checked():
+                contract_shelf.locator(":scope > .library-shelf-title").click()
+            module_toggle = contract_shelf.locator('input[id^="library_2_"]').first
+            if not module_toggle.is_checked():
+                contract_shelf.locator('label.md-nav__link[for="' + module_toggle.get_attribute("id") + '"]').click()
+            contract_shelf.locator('a[href$="' + CONTRACT_MODULE + '"]').click()
+            expect(page).to_have_url(base.rstrip("/") + CONTRACT_MODULE)
+            expect(page.get_by_role("heading", name="13 Solidity 与合约工程")).to_be_visible()
+            expect(page.locator(".md-content")).to_contain_text("14 篇")
+            page.screenshot(path=str(output / "contract-module.png"), full_page=True)
+
+            contract_topics = [topic for topic in topics_data["topics"] if topic["id"] in {
+                f"S-SOLID-{number:02d}" for number in range(9, 15)
+            }]
+            assert len(contract_topics) == 6, "Missing new contract articles"
+            for topic in contract_topics:
+                article_path = "/" + topic["url"]
+                response = page.goto(article_path, wait_until="domcontentloaded")
+                assert response.status == 200, topic["id"]
+                expect(page.locator(".library-article h1")).to_contain_text(topic["title"].split("：", 1)[0])
+                expect(page.locator(".library-article")).to_contain_text("30 秒版")
+                expect(page.locator(".library-shelf.md-nav__item--active > .library-shelf-title")).to_have_text("智能合约与协议开发")
+                assert page.locator('.library-nav a[aria-current="page"]').evaluate("link => link.href") == base.rstrip("/") + article_path
+                assert page.locator('link[rel="canonical"]').get_attribute("href") == base.rstrip("/") + article_path
+            page.screenshot(path=str(output / "contract-article.png"), full_page=True)
+            for term, slug in [("资金托管", "S-SOLID-14-escrow-settlement-lab"),
+                               ("EIP-712", "S-SOLID-10-signature-authorization"),
+                               ("ERC-4626", "S-SOLID-12-protocol-accounting-invariants")]:
+                page.get_by_role("button", name="搜索知识库", exact=True).click()
+                query.fill(term)
+                result = results.locator('a[href*="' + slug + '/"]').first
+                expect(result).to_be_visible()
+                page.screenshot(path=str(output / (slug + "-search.png")))
+                result.click()
+                page.wait_for_url("**" + CONTRACT_MODULE + slug + "/**")
+                expect(page.locator(".library-article h1")).to_be_visible()
+
+            page.set_viewport_size({"width": 390, "height": 844})
+            page.goto("/", wait_until="domcontentloaded")
+            expect(page.locator(".library-track h2")).to_have_text(domain_names)
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Mobile horizontal overflow"
+            page.screenshot(path=str(output / "mobile-home.png"), full_page=True)
+            page.locator(".library-menu").click()
+            for title in domain_names:
+                expect(page.locator(".library-shelf-title").filter(has_text=title)).to_be_visible()
+            contract_shelf = page.locator(".library-shelf").filter(has_text="智能合约与协议开发")
+            if not contract_shelf.locator(":scope > input").is_checked():
+                contract_shelf.locator(":scope > .library-shelf-title").click()
+            module_toggle = contract_shelf.locator('input[id^="library_2_"]').first
+            if not module_toggle.is_checked():
+                contract_shelf.locator('label.md-nav__link[for="' + module_toggle.get_attribute("id") + '"]').click()
+            page.screenshot(path=str(output / "mobile-sidebar.png"))
+            contract_shelf.locator('a[href*="S-SOLID-14-escrow-settlement-lab/"]').click()
+            expect(page.locator(".library-article h1")).to_contain_text("智能合约实战")
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Mobile article overflow"
+            page.screenshot(path=str(output / "mobile-contract.png"))
             assert not errors, "Browser script errors: " + str(errors)
             (output / "result.json").write_text(json.dumps({
                 "result": "passed", "release": release,
@@ -148,7 +220,10 @@ def check(base, release, output):
                            "stablecoin_articles", "temporal_search", "onchain_articles",
                            "execution_search", "indexer_search", "defi_search", "payment_e2e_section", "payment_e2e_search", "operator_recovery_section",
                            "quant_home_entry", "quant_module", "quant_articles", "quant_canonicals",
-                           "quant_chinese_search", "quant_backtest_search", "quant_execution_search", "quant_risk_search"],
+                           "quant_chinese_search", "quant_backtest_search", "quant_execution_search", "quant_risk_search",
+                           "five_domain_home", "five_domain_sidebar", "five_domain_catalog", "contract_module",
+                           "six_contract_articles", "contract_canonicals", "contract_sidebar_active", "contract_search",
+                           "mobile_home", "mobile_sidebar", "mobile_contract"],
             }, indent=2) + "\n")
             print("Production browser checks passed: " + release)
         except Exception:

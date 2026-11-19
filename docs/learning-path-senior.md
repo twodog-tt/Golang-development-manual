@@ -1,11 +1,11 @@
 # 5 年+ Go / Agent / Web3 工程学习路线
 
 > 目标读者：有一定生产经验、希望系统补齐 **Go 生产工程 + 系统设计 + Web3 链上基建 / DEX / Agent 控制面** 的工程师。  
-> 用法：先定主线 **Go · Web3 链上基建 · AI Agent** 之一，再选下方学习计划；完整查阅见 [首页](./index.md) 与 [专题总索引](./topic-catalog.md)。
+> 用法：先从 **后端与系统工程、智能合约与协议开发、Web3 基础设施、交易与资金系统、AI 应用与 Agent 工程** 选择一个领域，再选下方学习计划；完整查阅见 [首页](./index.md) 与 [专题总索引](./topic-catalog.md)。
 
 ## 领域核心：共享门槛 + 一个领域增量
 
-不再使用全库统一核心清单。先完成 **shared Go/生产工程门槛**，同时只选择 **一个** 工程领域增量：
+不再使用全库统一核心清单。后端与平台方向可先完成 **shared Go/生产工程门槛**，再选择一个领域增量；合约开发者可直接进入下方合约路线，不以通读 Go 专题为前提。
 
 | 轨道 | 核心篇数 | 增量重点 |
 |------|--------:|----------|
@@ -21,6 +21,17 @@
 完整清单、延展阅读与证据标签见
 [领域能力优先级](./topics/_meta/role-priority-matrix.md)；依赖关系见
 [领域知识图谱](./topics/_meta/p0-knowledge-graph.md)。
+
+## 智能合约开发路线
+
+从 [Solidity 与合约工程](topics/13-solidity-contracts/index.md) 进入：
+语言与存储 → ERC 标准 → [Foundry 项目](topics/13-solidity-contracts/S-SOLID-09-foundry-project-delivery.md) →
+签名授权 → 权限治理 → [资金托管实战](topics/13-solidity-contracts/S-SOLID-14-escrow-settlement-lab.md)。
+再补协议会计、代理升级和安全测试；后端接入时阅读 ABI、Indexer 和账本。
+
+实践完成标准：能解释资金授权与终态，跑通 Foundry 与独立 Anvil harness，
+能复现跨域重放拒绝、到期退款、恶意回调和收款失败回滚。Vault 与升级是独立教学实验；
+不把本地通过当作外部审计或生产验收。
 
 ## 量化开发起步路径
 

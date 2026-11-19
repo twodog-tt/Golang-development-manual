@@ -1,0 +1,13 @@
+{
+  "name": "knowledge-contract-engineering",
+  "private": true,
+  "scripts": {
+    "test": "forge test",
+    "build": "forge build",
+    "check": "forge fmt --check && forge test"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.4.0",
+    "@openzeppelin/contracts-upgradeable": "5.4.0"
+  }
+}

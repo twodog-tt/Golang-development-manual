@@ -130,9 +130,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .library-home-search kbd { margin-left: auto; white-space: nowrap; background: var(--library-paper); border: 0; box-shadow: none; color: var(--library-muted); font: 12px/1.5 var(--md-code-font); padding: 3px 8px; }
 .md-typeset .library-count { margin: 0; color: var(--library-muted); font-size: 13px; }
 .library-count > span { padding: 0 9px; }
-.library-tracks { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-top: 1px solid var(--library-line); border-bottom: 1px solid var(--library-line); padding: 22px 0; }
-.library-track { min-width: 0; padding: 0 27px; }
-.library-track + .library-track { border-left: 1px solid var(--library-line); }
+.library-tracks { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); border-top: 1px solid var(--library-line); border-bottom: 1px solid var(--library-line); padding: 0; }
+.library-track { min-width: 0; grid-column: span 2; padding: 22px 27px; }
+.library-track:nth-child(2), .library-track:nth-child(3), .library-track:nth-child(5) { border-left: 1px solid var(--library-line); }
+.library-track:nth-child(n+4) { grid-column: span 3; border-top: 1px solid var(--library-line); }
 .library-track-label, .library-category { display: inline-block; border-radius: 4px; background: var(--library-wash); color: var(--library-green); font: 12px/1.5 var(--library-serif); padding: 3px 8px; }
 .md-typeset .library-track h2 { font: 700 27px/1.5 var(--library-serif); color: var(--library-ink); margin: 8px 0; }
 .md-typeset .library-track > p { min-height: 60px; margin: 0 0 8px; color: var(--library-muted); font: 16px/1.7 var(--library-serif); }
@@ -315,6 +316,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .library-home-search { margin-top: 22px; min-height: 55px; font-size: 14px; padding: 0 12px; gap: 8px; }
   .library-home-search kbd { display: none; }
   .library-tracks { grid-template-columns: 1fr; padding: 0; }
+  .library-track:nth-child(n) { grid-column: 1 / -1; border-left: 0; }
   .library-track, .library-track:first-child, .library-track:last-child { padding: 26px 0; }
   .library-track + .library-track { border-left: 0; border-top: 1px solid var(--library-line); }
   .md-typeset .library-track > p { min-height: 0; margin-bottom: 12px; }

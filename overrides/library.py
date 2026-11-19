@@ -22,17 +22,25 @@ def on_config(config):
     topics = {item["id"]: item for item in _topics(yaml.safe_load(source.read_text()))
               if item.get("status") == "published"}
     evidence = yaml.safe_load((source.parent / "role-evidence.yaml").read_text())
+    domains = yaml.safe_load((source.parent / "navigation.yaml").read_text())["domains"]
+    for topic in topics.values():
+        directory = str(Path(topic["file"]).parent)
+        owners = [domain for domain in domains for module in domain["modules"]
+                  if directory == module or directory.startswith(module + "/")]
+        if len(owners) != 1:
+            raise ValueError(f'{topic["id"]} must belong to exactly one engineering domain')
     config.extra["library"] = {
         "count": len(topics),
         "reviewed_at": evidence.get("reviewed_at", evidence["updated_at"]),
         "topics": topics,
+        "domains": domains,
         "featured": [
             {"id": qid, "label": label, "description": description}
             for qid, label, description in [
-                ("S-QUANT-01", "量化", "研究平台、交易系统与 Go/Python/C++ 工程分工。"),
-                ("S-QUANT-04", "量化", "事件时钟、部分成交、交易成本与回测证据边界。"),
-                ("S-QUANT-05", "量化", "订单恢复、撤单竞态与 TWAP/VWAP/POV 执行。"),
-                ("S-QUANT-06", "量化", "账户敞口预占、PnL、对账与停机控制。"),
+                ("S-SOLID-14", "合约", "资金托管、签名结算、超时退款与攻击测试。"),
+                ("S-SOLID-09", "合约", "从编译配置到部署脚本与可复现制品。"),
+                ("S-SOLID-10", "合约", "EIP-712 域隔离、授权撤销与防重放。"),
+                ("S-SOLID-12", "合约", "资产负债、份额舍入与协议不变量。"),
             ] if qid in topics
         ],
     }
@@ -84,25 +92,21 @@ def on_page_context(context, page, config, nav):
         "evaluation": "评测", "regression": "回归", "safety": "安全",
     }
 
-    # Reuse the existing MkDocs tree and its active states, regrouped into the
-    # three shelves in the selected design. Every published page remains linked.
+    # Render the same domain sections generated from navigation.yaml.
     tree = next((item for item in nav.items if item.title == "工程专题"), None)
     if tree:
-        go, ai, web3 = [], [], []
-        for group in tree.children:
-            if "Web3 核心基础设施" in group.title:
-                web3.extend(group.children)
-            elif "领导力与 AI" in group.title:
-                for child in group.children:
-                    (ai if "AI" in child.title else go).append(child)
-            else:
-                go.append(group)
         context["library_shelves"] = [
-            {"title": title, "children": children, "active": any(item.active for item in children)}
-            for title, children in [("Go 生产工程", go), ("AI Agent 工程", ai), ("Web3 基础设施", web3)]
+            {"title": group.title, "children": group.children, "active": group.active}
+            for group in tree.children
         ]
     else:
         context["library_shelves"] = []
+
+    pages_by_source = {p.file.src_uri: p for p in nav.pages}
+    context["library_domains"] = [
+        {**domain, "links": [{**link, "url": pages_by_source[link["file"]].url} for link in domain["links"]]}
+        for domain in library["domains"]
+    ]
 
     featured = []
     for item in library["featured"]:

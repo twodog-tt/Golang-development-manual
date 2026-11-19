@@ -34,7 +34,7 @@
   {% if not page or not page.is_homepage %}{{ super() }}{% endif %}
   <footer class="library-footer md-grid">
     <a href="{{ nav.homepage.url | url }}">知序 <span>工程知识库</span></a>
-    <span>Go · Agent · Web3 <span aria-hidden="true">/</span> {{ config.extra.library.count }} 篇工程知识</span>
+    <span>五个工程领域 <span aria-hidden="true">/</span> {{ config.extra.library.count }} 篇工程知识</span>
     <a href="{{ 'sources/' | url }}">来源与引用</a>
   </footer>
 {% endblock %}

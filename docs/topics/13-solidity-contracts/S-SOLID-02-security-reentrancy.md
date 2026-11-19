@@ -110,3 +110,5 @@ SWC Registry 自身已明确说明：内容自 2020 年后未充分更新，可�
 - [SWC Registry（历史分类，非当前完整基线）](https://swcregistry.io/)
 - [Slither](https://github.com/crytic/slither)
 - [EIP-6780：SELFDESTRUCT 语义变化](https://eips.ethereum.org/EIPS/eip-6780)
+
+实战：[资金托管攻击与失败路径测试](S-SOLID-14-escrow-settlement-lab.md)，包含恶意回调、签名重放和暂停后退款。

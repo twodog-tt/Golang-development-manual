@@ -1,0 +1,62 @@
+{
+  "result": "passed",
+  "checked_at": "2026-11-19T08:09:04.197573+00:00",
+  "versions": {
+    "forge": "forge Version: 1.4.4-stable",
+    "anvil": "anvil Version: 1.4.4-stable",
+    "cast": "cast Version: 1.4.4-stable",
+    "solc": "solc, the solidity compiler commandline interface\nVersion: 0.8.30+commit.73712a01.Darwin.appleclang"
+  },
+  "tests_passed": 29,
+  "invariant_campaigns": [
+    {
+      "test": "invariant_AllDepositsHaveOneAccountingDestination",
+      "runs": 128,
+      "calls": 8192,
+      "reverts": 0
+    },
+    {
+      "test": "invariant_AssetsCoverEveryFundedOrder",
+      "runs": 128,
+      "calls": 8192,
+      "reverts": 0
+    }
+  ],
+  "build": {
+    "compiler": "0.8.30+commit.73712a01",
+    "evm_version": "cancun",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "via_ir": false
+  },
+  "anvil": {
+    "chain_id": 31337,
+    "contract": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "runtime_keccak256": "0xe57b7edf028e2ba5ca4dcdaf9e848fb213ba07771ac091dc3e1ccd957204339c",
+    "deployment_tx": "0xccbff50794583b2de0d39906429cb77e56779857d5394211d1253bf9a6077ae8",
+    "deposit_tx": "0xfdbeda03aed79c119527f68ea1b58df034b439a5ce20d44e947c323725bb7f82",
+    "refund_tx": "0x8774d8107bcbb8a89b4d9e1093142ecb70d81960b3b6d065f8af13503508c9d7",
+    "final_liability": 0,
+    "final_balance": 0
+  },
+  "scope": "Local EVM tests and Anvil deploy/deposit/refund; no production acceptance",
+  "source_sha256": {
+    "foundry.toml": "f5af4cba5347a44f0224c935b7fbff8f7d1b4f6809344610dc0ddd367012279f",
+    "package-lock.json": "fceeb6f6d99f4e39dc8fc2590fd1b9fd8fca56eb14fa5e48492ddb3b6741ecde",
+    "package.json": "9d3fe25b8a89bd6c1edea8b367d4ec8904977b848de54dacf0a935bebf64048e",
+    "script/Deploy.s.sol": "c8e46cfc26a4d45849a5006fa6de52426555ed5650d40f8b649ab4e82a283d7b",
+    "src/SettlementEscrow.sol": "8087f33efbaf7d0808838eb00deb4667bf002defa5ac7bf8d46c67c26b468314",
+    "src/ShareVault.sol": "cb7669529133d6e48209363014d1c26d260f305590f5c609bb853da783a5bce0",
+    "src/upgrade/CounterV1.sol": "83e58bc4b6a355ee67dce83b5dc179203123bd74ca430447fb503ec1da936ce6",
+    "src/upgrade/CounterV2.sol": "aadb769f2c5f9149fb09d21d6b7ba10d70c50032287ebda860d21c33e673bd07",
+    "test/SettlementEscrow.invariant.t.sol": "f942919e37d405aa36924075c478611ee439937b1b76be66e7b5ea38af27d777",
+    "test/SettlementEscrow.t.sol": "d5cd2a911eac97739fed26d800d56e3d11993fae2c94df7032ce7d6039f8a28b",
+    "test/ShareVault.t.sol": "8f07d5b0df8271ccf1a4b55564eeed554ba503415952b96ba85f639934272535",
+    "test/TestBase.sol": "81b64e7ff32a6dd1a1b09c496089475cca447bfe89153a69cf9643bc0fd00e2f",
+    "test/Upgrade.t.sol": "d4ee3bd95355eafdda347dfaf5cdf6087e582a85e70dc9f3bdc8d88f65aec075",
+    "verify.py": "37f8981f5e75b03062d6d6a9b9d6b7484cee7b1f4790459a34701ec4a2f672b3"
+  }
+}

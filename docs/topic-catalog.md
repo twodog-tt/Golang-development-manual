@@ -1,67 +1,78 @@
 # 专题索引
 
-> 全库 **257 篇**。左侧导航按 **基础 → 进阶 → 高阶 → 专题 → 综合** 组织；本页为速查表。
-> **⭐ 领域导航**：[概念地图](maps/index.md) ·
-> [领域能力优先级与证据标签](topics/_meta/role-priority-matrix.md) ·
-> [Web3 场景地图](web3-exchange-wallet-focus.md)
+> 全库 **263 篇**。首页、侧栏和本页统一按五个工程领域组织；难度与学习顺序见各模块路线。
 
-## 基础 · Go 语言与生产工程（48 篇）
+> [概念地图](maps/index.md) · [学习路线](learning-path-senior.md) · [领域能力与证据](topics/_meta/role-priority-matrix.md)
 
-| 模块 | 篇数 | 入口 |
-|------|------|------|
-| 01 并发与运行时 | 20 | [01-runtime-concurrency/](topics/01-runtime-concurrency/index.md) |
-| 02 内存与 GC | 15 | [02-memory-gc/](topics/02-memory-gc/index.md) |
-| 16 Go 生产工程 | 6 | [16-go-production-engineering/](topics/16-go-production-engineering/index.md) |
-| 08 编码练习 | 7 | [08-coding-senior/](topics/08-coding-senior/index.md) |
+<!-- 领域表由 scripts/generate_nav_pages.py 从 navigation.yaml + topics.yaml 生成。 -->
 
-## 进阶 · 网络与中间件（35 篇）
+## 后端与系统工程（133 篇）
+
+Go、网络、数据库、分布式系统与云原生，构建可恢复的生产系统。
 
 | 模块 | 篇数 | 入口 |
 |------|------|------|
-| 06 网络与服务治理 | 7 | [06-network-governance/](topics/06-network-governance/index.md) |
-| 中间件与数据库 | 28 | [middleware/](topics/middleware/index.md) |
+| 01 并发与运行时 | 20 | [阅读](topics/01-runtime-concurrency/index.md) |
+| 02 内存与 GC | 15 | [阅读](topics/02-memory-gc/index.md) |
+| 16 Go 生产工程 | 6 | [阅读](topics/16-go-production-engineering/index.md) |
+| 08 编码练习 | 7 | [阅读](topics/08-coding-senior/index.md) |
+| 06 网络与服务治理 | 7 | [阅读](topics/06-network-governance/index.md) |
+| 中间件与数据库 | 28 | [阅读](topics/middleware/index.md) |
+| 03 系统设计 | 21 | [阅读](topics/03-system-design/index.md) |
+| 09 云原生 | 10 | [阅读](topics/09-cloud-native/index.md) |
+| 11 解决方案架构 | 8 | [阅读](topics/11-solution-architecture/index.md) |
+| 15 微服务（交易所场景） | 6 | [阅读](topics/15-microservices-exchange/index.md) |
+| 07 工程与领导力 | 5 | [阅读](topics/07-engineering-leadership/index.md) |
 
-中间件子目录：MySQL(7)、PostgreSQL(4)、Redis(3)、Kafka(4)、RocketMQ(4)、RabbitMQ(1)、ES(3)、分布式事务(2)。
+## 智能合约与协议开发（14 篇）
 
-## 高阶 · 系统设计与架构（53 篇）
-
-| 模块 | 篇数 | 入口 |
-|------|------|------|
-| 03 系统设计 | 21 | [03-system-design/](topics/03-system-design/index.md) |
-| 09 云原生 | 10 | [09-cloud-native/](topics/09-cloud-native/index.md) |
-| 11 解决方案架构 | 8 | [11-solution-architecture/](topics/11-solution-architecture/index.md) |
-| 15 微服务（交易所场景） | 6 | [15-microservices-exchange/](topics/15-microservices-exchange/index.md) |
-| 22 量化交易工程 | 8 | [22-quant-trading-engineering/](topics/22-quant-trading-engineering/index.md) |
-
-## 专题 · Web3 核心基础设施（101 篇）
-
-| 模块 | 篇数 | 入口 |
-|------|------|------|
-| 12 区块链与 Web3 | 17 | [12-blockchain-web3/](topics/12-blockchain-web3/index.md) |
-| 17 多链钱包与托管 | 12 | [17-multichain-wallet/](topics/17-multichain-wallet/index.md) |
-| 18 Web3 支付与稳定币 | 11 | [18-web3-payments-stablecoin/](topics/18-web3-payments-stablecoin/index.md) |
-| 19 节点、RPC 与 Staking | 12 | [19-node-rpc-staking/](topics/19-node-rpc-staking/index.md) |
-| 20 协议、共识与安全 | 5 | [20-protocol-consensus-security/](topics/20-protocol-consensus-security/index.md) |
-| 21 Web3 安全工程 | 4 | [21-security-engineering/](topics/21-security-engineering/index.md) |
-| 13 Solidity 与合约 | 8 | [13-solidity-contracts/](topics/13-solidity-contracts/index.md) |
-| 14 DEX / CEX / 预测市场 | 32 | [14-dex-cex-engineering/](topics/14-dex-cex-engineering/index.md) |
-
-## 综合 · 领导力与 AI（20 篇）
+Solidity、资产规则、签名权限、协议会计与安全测试，完成合约开发和交付。
 
 | 模块 | 篇数 | 入口 |
 |------|------|------|
-| 07 工程与领导力 | 5 | [07-engineering-leadership/](topics/07-engineering-leadership/index.md) |
-| 10 AI 工程与编程 | 15 | [10-ai-engineering/](topics/10-ai-engineering/index.md) |
+| 13 Solidity 与合约工程 | 14 | [阅读](topics/13-solidity-contracts/index.md) |
+
+## Web3 基础设施（50 篇）
+
+多链钱包、托管签名、节点、RPC、Indexer 与共识，提供可靠的链上连接。
+
+| 模块 | 篇数 | 入口 |
+|------|------|------|
+| 12 区块链与 Web3 | 17 | [阅读](topics/12-blockchain-web3/index.md) |
+| 17 多链钱包与托管 | 12 | [阅读](topics/17-multichain-wallet/index.md) |
+| 19 节点、RPC 与 Staking | 12 | [阅读](topics/19-node-rpc-staking/index.md) |
+| 20 协议、共识与安全 | 5 | [阅读](topics/20-protocol-consensus-security/index.md) |
+| 21 Web3 安全工程 | 4 | [阅读](topics/21-security-engineering/index.md) |
+
+## 交易与资金系统（51 篇）
+
+交易所、量化执行、支付、账本与清结算，贯通交易和资金生命周期。
+
+| 模块 | 篇数 | 入口 |
+|------|------|------|
+| 14 DEX / CEX 交易所工程 | 32 | [阅读](topics/14-dex-cex-engineering/index.md) |
+| 18 Web3 支付与稳定币 | 11 | [阅读](topics/18-web3-payments-stablecoin/index.md) |
+| 22 量化交易工程 | 8 | [阅读](topics/22-quant-trading-engineering/index.md) |
+
+## AI 应用与 Agent 工程（15 篇）
+
+模型接入、RAG、工作流、Memory、互操作与评测，构建受控的 AI 应用。
+
+| 模块 | 篇数 | 入口 |
+|------|------|------|
+| 10 AI 工程与编程 | 15 | [阅读](topics/10-ai-engineering/index.md) |
+
+每篇文章只有一个主归属。Uniswap、质押与预测市场的既有专题保留在交易所模块；合约路线通过链接引用，新增实现与测试专题归入智能合约领域。
 
 ## 领域阅读入口
 
-1. **共享 Go/生产工程门槛**：[16 Go 生产工程](topics/16-go-production-engineering/index.md) → [08 编码练习](topics/08-coding-senior/index.md) → [06 Linux/TCP](topics/06-network-governance/index.md) → [PostgreSQL](topics/middleware/postgresql/index.md) / [MySQL](topics/middleware/mysql/index.md)。
-2. **AI / Crypto Agent 控制面**：[10 AI 工程](topics/10-ai-engineering/index.md) → [工作流/HITL](topics/10-ai-engineering/S-AI-09-agent-workflow-hitl-publishing.md) → [MCP/A2A](topics/10-ai-engineering/S-AI-11-mcp-a2a-vendor-neutral-interoperability.md) → [Agent Commerce](topics/10-ai-engineering/S-AI-13-x402-erc8183-agent-commerce.md) → [开放平台/Launchpad](topics/10-ai-engineering/S-AI-14-crypto-agent-open-platform-marketplace-launchpad.md)。
-3. **Web3 证据主线**：[17 多链钱包](topics/17-multichain-wallet/index.md) → [18 支付与稳定币](topics/18-web3-payments-stablecoin/index.md) → [19 节点/RPC](topics/19-node-rpc-staking/index.md)。
-4. **量化交易工程**：[开发全景](topics/22-quant-trading-engineering/S-QUANT-01-quant-development-architecture.md) → [行情](topics/22-quant-trading-engineering/S-QUANT-02-market-data-microstructure.md) → [研究](topics/22-quant-trading-engineering/S-QUANT-03-factor-research-statistical-validation.md) → [回测](topics/22-quant-trading-engineering/S-QUANT-04-event-driven-backtesting.md) → [执行](topics/22-quant-trading-engineering/S-QUANT-05-oms-ems-execution-algorithms.md) → [风控](topics/22-quant-trading-engineering/S-QUANT-06-portfolio-risk-pnl-reconciliation.md)。
+1. **后端与系统工程**：[Go 语言与生产工程](topics/16-go-production-engineering/index.md) · [网络、数据库与中间件](topics/middleware/index.md) · [系统设计与架构](topics/03-system-design/index.md) · [云原生与交付](topics/09-cloud-native/index.md)。
+2. **智能合约与协议开发**：[Solidity 与合约开发路线](topics/13-solidity-contracts/index.md) · [Foundry 项目与交付](topics/13-solidity-contracts/S-SOLID-09-foundry-project-delivery.md) · [签名授权与防重放](topics/13-solidity-contracts/S-SOLID-10-signature-authorization.md) · [资金托管与结算实战](topics/13-solidity-contracts/S-SOLID-14-escrow-settlement-lab.md)。
+3. **Web3 基础设施**：[区块链与 EVM 基础](topics/12-blockchain-web3/index.md) · [多链钱包与托管签名](topics/17-multichain-wallet/index.md) · [节点、RPC 与 Indexer](topics/19-node-rpc-staking/index.md) · [共识与安全工程](topics/20-protocol-consensus-security/index.md)。
+4. **交易与资金系统**：[CEX、DEX 与预测市场](topics/14-dex-cex-engineering/index.md) · [支付与稳定币](topics/18-web3-payments-stablecoin/index.md) · [量化交易工程](topics/22-quant-trading-engineering/index.md) · [资金链路概念地图](maps/exchange-funds.md)。
+5. **AI 应用与 Agent 工程**：[AI 应用与 Agent 架构](topics/10-ai-engineering/index.md) · [工作流与人工审批](topics/10-ai-engineering/S-AI-09-agent-workflow-hitl-publishing.md) · [MCP 与 A2A 互操作](topics/10-ai-engineering/S-AI-11-mcp-a2a-vendor-neutral-interoperability.md) · [评测与发布门禁](topics/10-ai-engineering/S-AI-15-agent-evaluation-release-gates.md)。
 
-完整清单：[领域能力优先级](topics/_meta/role-priority-matrix.md)；
-依赖图：[领域知识图谱](topics/_meta/p0-knowledge-graph.md)。
+完整顺序见 [学习路线](learning-path-senior.md) 与各模块入口；跨领域依赖见 [领域知识图谱](topics/_meta/p0-knowledge-graph.md)。
 
 ## 高频 Top 10
 

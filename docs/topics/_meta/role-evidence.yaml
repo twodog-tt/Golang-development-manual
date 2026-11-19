@@ -760,6 +760,11 @@ evidence:
       - explanation_only
     derive_illustrative_artifact_from_nonempty_code_refs: true
     deterministic_test:
+      - S-SOLID-06
+      - S-SOLID-10
+      - S-SOLID-11
+      - S-SOLID-12
+      - S-SOLID-13
       - S-SEC-03
       - S-AI-12
       - S-AI-13
@@ -797,6 +802,8 @@ evidence:
       - S-AI-07
       - S-AI-11
     integration_harness:
+      - S-SOLID-09
+      - S-SOLID-14
       - S-NODE-11
       - S-NODE-12
       - S-EXCH-32

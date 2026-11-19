@@ -47,59 +47,48 @@ DIR_TITLES: dict[str, str] = {
     "middleware/distributed": "分布式事务",
 }
 
-# topics/.pages 二级分组（使用目录 basename，供 awesome-pages 匹配 Section）
-TOPICS_GROUPS: list[tuple[str, list[str]]] = [
-    (
-        "基础 · Go 语言与生产工程",
-        ["01-runtime-concurrency", "02-memory-gc", "16-go-production-engineering", "08-coding-senior"],
-    ),
-    ("进阶 · 网络与中间件", ["06-network-governance", "middleware"]),
-    (
-        "高阶 · 系统设计与架构",
-        ["03-system-design", "09-cloud-native", "11-solution-architecture", "15-microservices-exchange", "22-quant-trading-engineering"],
-    ),
-    (
-        "专题 · Web3 核心基础设施",
-        [
-            "12-blockchain-web3",
-            "17-multichain-wallet",
-            "18-web3-payments-stablecoin",
-            "19-node-rpc-staking",
-            "20-protocol-consensus-security",
-            "21-security-engineering",
-            "13-solidity-contracts",
-            "14-dex-cex-engineering",
-        ],
-    ),
-    ("综合 · 领导力与 AI", ["07-engineering-leadership", "10-ai-engineering"]),
-]
+DOMAINS = yaml.safe_load((TOPICS_DIR / "_meta/navigation.yaml").read_text(encoding="utf-8"))["domains"]
+TOPICS_GROUPS = [(domain["title"], domain["modules"]) for domain in DOMAINS]
 
 ROOT_PAGES = """nav:
   - 首页: index.md
   - 学习路线: learning-path-senior.md
   - 专题自测: topic-quiz.md
 
+  - maps
+
   - 方向与优先级:
-    - 角色优先级与证据: topics/_meta/role-priority-matrix
-    - P0 知识图谱: topics/_meta/p0-knowledge-graph
-    - P0 技术纠错审计: topics/_meta/technical-corrections-audit
+    - 领域能力与证据: topics/_meta/role-priority-matrix
+    - 领域知识图谱: topics/_meta/p0-knowledge-graph
+    - 技术纠错审计: topics/_meta/technical-corrections-audit
 
   - topics
 
   - 参考资料:
-    - Web3 交易所重点专题: web3-exchange-wallet-focus.md
+    - Web3 场景地图: web3-exchange-wallet-focus.md
     - 专题总索引: topic-catalog.md
     - 来源与引用: sources.md
     - 代码与专题映射: topics/_meta/mapping
 
   - 维护工具:
     - 专题撰写模板: topics/_meta/template
+    - 正文结构检查清单: topics/_meta/article-structure-checklist
     - 内容质量审查: topics/_meta/quality-review
 """
 
 # 仅影响侧栏展示；正文 H1、搜索索引与专题标题继续使用完整 title。
 # 优先覆盖篇数多、术语长、在窄侧栏中容易超过两行的模块。
 COMPACT_NAV_TITLES: dict[str, str] = {
+    "S-SOLID-09": "Foundry 项目与交付",
+    "S-SOLID-10": "签名授权 / Nonce / Permit",
+    "S-SOLID-11": "权限 / 多签 / 时间锁",
+    "S-SOLID-12": "协议会计 / ERC-4626 / 舍入",
+    "S-SOLID-13": "初始化 / 升级 / 发布复核",
+    "S-SOLID-14": "资金托管与签名结算实战",
+    "S-EXCH-32": "DeFi 协议接入实战",
+    "S-NODE-11": "交易执行网关实战",
+    "S-NODE-12": "Indexer 查询服务实战",
+    "S-PROTO-05": "经典共识 vs 链上共识",
     # 22 量化交易工程
     "S-QUANT-01": "量化开发全景与系统架构",
     "S-QUANT-02": "行情 / 盘口 / 点时数据",
@@ -229,7 +218,8 @@ def write_module_pages(rel_dir: str, items: list[dict]) -> None:
     if (pages_dir / "index.md").exists():
         lines.append("  - index.md")
 
-    for item in items:
+    # Preserve the existing consensus primer as this module's first article.
+    for item in sorted(items, key=lambda item: item["id"] != "S-PROTO-05"):
         basename = Path(item["file"]).name
         lines.append(f"  - {yaml_quote(nav_label(item))}: {basename}")
 
@@ -248,6 +238,34 @@ def write_topics_pages() -> None:
     out = TOPICS_DIR / ".pages"
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Wrote {out.relative_to(ROOT)}")
+
+
+def write_catalog(by_dir: dict[str, list[dict]]) -> None:
+    """目录与首页使用相同归属；保留总索引的阅读入口和外部链接。"""
+    catalog = ROOT / "docs/topic-catalog.md"
+    existing = catalog.read_text(encoding="utf-8")
+    tail = existing[existing.index("## 高频 Top 10"):]
+    total = sum(len(items) for items in by_dir.values())
+    lines = ["# 专题索引", "", f"> 全库 **{total} 篇**。首页、侧栏和本页统一按五个工程领域组织；难度与学习顺序见各模块路线。", "",
+             "> [概念地图](maps/index.md) · [学习路线](learning-path-senior.md) · [领域能力与证据](topics/_meta/role-priority-matrix.md)", "",
+             "<!-- 领域表由 scripts/generate_nav_pages.py 从 navigation.yaml + topics.yaml 生成。 -->", ""]
+    for domain in DOMAINS:
+        counts = {directory: sum(len(items) for path, items in by_dir.items()
+                                if path == directory or path.startswith(directory + "/"))
+                  for directory in domain["modules"]}
+        lines.extend([f'## {domain["title"]}（{sum(counts.values())} 篇）', "", domain["description"], "",
+                      "| 模块 | 篇数 | 入口 |", "|------|------|------|"])
+        for directory, count in counts.items():
+            lines.append(f"| {DIR_TITLES[directory]} | {count} | [阅读](topics/{directory}/index.md) |")
+        lines.append("")
+    lines.extend(["每篇文章只有一个主归属。Uniswap、质押与预测市场的既有专题保留在交易所模块；合约路线通过链接引用，新增实现与测试专题归入智能合约领域。", "",
+                  "## 领域阅读入口", ""])
+    for index, domain in enumerate(DOMAINS, 1):
+        links = " · ".join(f'[{link["title"]}]({link["file"]})' for link in domain["links"])
+        lines.append(f'{index}. **{domain["title"]}**：{links}。')
+    lines.extend(["", "完整顺序见 [学习路线](learning-path-senior.md) 与各模块入口；跨领域依赖见 [领域知识图谱](topics/_meta/p0-knowledge-graph.md)。", "", tail])
+    catalog.write_text("\n".join(lines), encoding="utf-8")
+    print(f"Wrote {catalog.relative_to(ROOT)} ({total} topics)")
 
 
 def write_middleware_pages() -> None:
@@ -281,7 +299,8 @@ def main() -> None:
 
     for item, _chain in iter_questions(data):
         question_ids.add(item["id"])
-        by_dir[str(Path(item["file"]).parent)].append(item)
+        if item.get("status") == "published":
+            by_dir[str(Path(item["file"]).parent)].append(item)
 
     unknown_overrides = sorted(set(COMPACT_NAV_TITLES) - question_ids)
     if unknown_overrides:
@@ -295,6 +314,7 @@ def main() -> None:
     write_middleware_pages()
     for rel_dir in sorted(by_dir):
         write_module_pages(rel_dir, by_dir[rel_dir])
+    write_catalog(by_dir)
 
     print(f"Done: {len(by_dir)} module directories")
 

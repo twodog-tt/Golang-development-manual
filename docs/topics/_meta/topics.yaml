@@ -1061,6 +1061,42 @@ p1:
       status: published
       file: 13-solidity-contracts/S-SOLID-08-contract-go-boundary.md
       code_refs: [examples/senior/erc20bind, examples/solidity/ReentrancyGuard.sol]
+    - id: S-SOLID-09
+      title: Foundry 合约项目：构建、测试、部署与交付
+      frequency: 5
+      status: published
+      file: 13-solidity-contracts/S-SOLID-09-foundry-project-delivery.md
+      code_refs: [examples/contract-engineering]
+    - id: S-SOLID-10
+      title: 合约签名授权：EIP-712、Nonce、Permit 与撤销
+      frequency: 5
+      status: published
+      file: 13-solidity-contracts/S-SOLID-10-signature-authorization.md
+      code_refs: [examples/contract-engineering]
+    - id: S-SOLID-11
+      title: 合约权限治理：角色、多签、时间锁与应急退出
+      frequency: 5
+      status: published
+      file: 13-solidity-contracts/S-SOLID-11-access-control-governance.md
+      code_refs: [examples/contract-engineering]
+    - id: S-SOLID-12
+      title: 协议会计与不变量：托管负债、ERC-4626 与舍入
+      frequency: 5
+      status: published
+      file: 13-solidity-contracts/S-SOLID-12-protocol-accounting-invariants.md
+      code_refs: [examples/contract-engineering]
+    - id: S-SOLID-13
+      title: 合约升级演练：初始化、存储兼容与发布复核
+      frequency: 5
+      status: published
+      file: 13-solidity-contracts/S-SOLID-13-upgrade-release-rehearsal.md
+      code_refs: [examples/contract-engineering]
+    - id: S-SOLID-14
+      title: 智能合约实战：资金托管、签名结算与超时退款
+      frequency: 5
+      status: published
+      file: 13-solidity-contracts/S-SOLID-14-escrow-settlement-lab.md
+      code_refs: [examples/contract-engineering]
   dex_cex_engineering:
     - id: S-EXCH-01
       title: CEX 撮合引擎与订单簿架构

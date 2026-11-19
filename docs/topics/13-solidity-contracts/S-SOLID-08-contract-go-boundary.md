@@ -117,3 +117,5 @@ Go PR → 绑定更新 → integration test (simulated/fork)
 ## 延伸阅读
 
 - [Consensys Diligence 合约安全指南](https://github.com/ConsensysDiligence/smart-contract-best-practices)
+
+合约开发入口：[资金托管、签名结算与超时退款](S-SOLID-14-escrow-settlement-lab.md)，文中明确列出 Go、Indexer 和账本的接入边界。

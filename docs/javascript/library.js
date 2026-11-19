@@ -13,6 +13,18 @@
     requestAnimationFrame(() => input.focus());
   }
 
+  // Material also closes search on result navigation and overlay interactions.
+  // Restore focus from the actual toggle change, including non-bubbling events.
+  document.addEventListener("change", (event) => {
+    if (event.target.id === "__search" && !event.target.checked) {
+      const opener = searchOpener;
+      searchOpener = undefined;
+      requestAnimationFrame(() => {
+        if (opener?.isConnected) opener.focus();
+      });
+    }
+  }, true);
+
   document.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-library-search]");
     if (trigger) openSearch(trigger);
@@ -28,7 +40,6 @@
       if (toggle?.checked) {
         toggle.checked = false;
         toggle.dispatchEvent(new Event("change", { bubbles: true }));
-        searchOpener?.focus();
       }
     }
   });

@@ -118,3 +118,5 @@ event Transfer(address indexed from, address indexed to, uint256 value);
 
 - [EIP-20](https://eips.ethereum.org/EIPS/eip-20)
 - [OpenZeppelin Contracts](https://docs.openzeppelin.com/contracts/)
+
+进一步实践：[ERC-4626 份额、捐赠与舍入](S-SOLID-12-protocol-accounting-invariants.md)。

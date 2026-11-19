@@ -56,6 +56,20 @@ jobs:
         with:
           version: v1.4.4
 
+      - name: Verify contract development, accounting and upgrades
+        run: |
+          npm ci --ignore-scripts --prefix examples/contract-engineering
+          python examples/contract-engineering/verify.py --report /tmp/contract-engineering-ci/result.json
+
+      - name: Save contract verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contract-engineering-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/contract-engineering-ci/
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Verify execution, indexer and DeFi failure recovery
         run: |
           docker pull postgres:17-alpine
@@ -118,8 +132,11 @@ jobs:
       - name: Install smoke-test browser
         run: python -m playwright install --with-deps chromium
 
-      - name: Generate topic-quiz data
-        run: python scripts/generate_topic_quiz_data.py
+      - name: Generate navigation, catalog and topic data
+        run: |
+          python scripts/generate_nav_pages.py
+          python scripts/generate_readme_question_table.py
+          python scripts/generate_topic_quiz_data.py
 
       - name: Verify knowledge metadata
         run: python scripts/verify_knowledge_metadata.py

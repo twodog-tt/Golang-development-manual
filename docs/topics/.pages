@@ -1,28 +1,28 @@
 title: 工程专题
 nav:
-  - 基础 · Go 语言与生产工程:
+  - 后端与系统工程:
     - 01-runtime-concurrency
     - 02-memory-gc
     - 16-go-production-engineering
     - 08-coding-senior
-  - 进阶 · 网络与中间件:
     - 06-network-governance
     - middleware
-  - 高阶 · 系统设计与架构:
     - 03-system-design
     - 09-cloud-native
     - 11-solution-architecture
     - 15-microservices-exchange
-    - 22-quant-trading-engineering
-  - 专题 · Web3 核心基础设施:
+    - 07-engineering-leadership
+  - 智能合约与协议开发:
+    - 13-solidity-contracts
+  - Web3 基础设施:
     - 12-blockchain-web3
     - 17-multichain-wallet
-    - 18-web3-payments-stablecoin
     - 19-node-rpc-staking
     - 20-protocol-consensus-security
     - 21-security-engineering
-    - 13-solidity-contracts
+  - 交易与资金系统:
     - 14-dex-cex-engineering
-  - 综合 · 领导力与 AI:
-    - 07-engineering-leadership
+    - 18-web3-payments-stablecoin
+    - 22-quant-trading-engineering
+  - AI 应用与 Agent 工程:
     - 10-ai-engineering

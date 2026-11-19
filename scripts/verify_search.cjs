@@ -49,6 +49,9 @@ const send = message => new Promise((done, reject) => {
     ['回测', 'S-QUANT-04-event-driven-backtesting/'],
     ['TWAP', 'S-QUANT-05-oms-ems-execution-algorithms/'],
     ['Kill Switch', 'S-QUANT-06-portfolio-risk-pnl-reconciliation/'],
+    ['资金托管', 'S-SOLID-14-escrow-settlement-lab/'],
+    ['EIP-712', 'S-SOLID-10-signature-authorization/'],
+    ['ERC-4626', 'S-SOLID-12-protocol-accounting-invariants/'],
   ];
   const checks = [];
   for (const [query, target] of queries) {
