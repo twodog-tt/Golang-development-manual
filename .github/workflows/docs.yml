@@ -54,7 +54,8 @@ jobs:
     needs: java
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Leave time for public checks after a slow cross-region archive upload.
+    timeout-minutes: 35
     env:
       DEPLOY_HOST: 123.57.48.214
       RELEASE: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
