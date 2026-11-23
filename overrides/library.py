@@ -37,9 +37,9 @@ def on_config(config):
         "featured": [
             {"id": qid, "label": label, "description": description}
             for qid, label, description in [
-                ("S-SOLID-14", "合约", "资金托管、签名结算、超时退款与攻击测试。"),
-                ("S-SOLID-09", "合约", "从编译配置到部署脚本与可复现制品。"),
-                ("S-SOLID-10", "合约", "EIP-712 域隔离、授权撤销与防重放。"),
+                ("S-JAVA-15", "Java", "订单、资金预占、事务与崩溃后的事件恢复。"),
+                ("S-JAVA-07", "Java", "虚拟线程、稀缺资源预算与协作取消。"),
+                ("S-JAVA-09", "Java", "代理、自调用、异常规则与真实回滚。"),
                 ("S-SOLID-12", "合约", "资产负债、份额舍入与协议不变量。"),
             ] if qid in topics
         ],

@@ -1,9 +1,9 @@
 # 知序 · 工程知识库
 
-面向真实工程问题的开源知识沉淀，共 **263 篇正文**，并配套可运行示例。
+面向真实工程问题的开源知识沉淀，共 **279 篇正文**，并配套可运行示例。
 首页、侧栏与专题索引统一按五个领域组织，各领域可以独立进入：
 
-1. **后端与系统工程** — Go、网络、数据库、分布式系统与云原生，构建可恢复的生产系统。
+1. **后端与系统工程** — Go、Java、网络、数据库、分布式系统与云原生，构建可恢复的生产系统。
 2. **智能合约与协议开发** — Solidity、资产规则、签名权限、协议会计与安全测试，完成合约开发和交付。
 3. **Web3 基础设施** — 多链钱包、托管签名、节点、RPC、Indexer 与共识，提供可靠的链上连接。
 4. **交易与资金系统** — 交易所、量化执行、支付、账本与清结算，贯通交易和资金生命周期。
@@ -15,7 +15,7 @@
     |--------|------|
     | **先建立领域心智模型** | [概念地图](maps/index.md)（钱包 / Indexer / 资金 / Agent / [易混点](maps/confusion-cards.md)） |
     | **查**专题与原文 | [专题总索引](topic-catalog.md) · 左侧导航 · 站内搜索 |
-    | **学**一条工程路线 | [五个领域入口](topic-catalog.md) · [智能合约开发](topics/13-solidity-contracts/index.md) · [完整学习路线](learning-path-senior.md) |
+    | **学**一条工程路线 | [五个领域入口](topic-catalog.md) · [Java 开发](topics/23-java-production-engineering/index.md) · [智能合约开发](topics/13-solidity-contracts/index.md) · [完整学习路线](learning-path-senior.md) |
     | **练**可运行证据 | 下方「可验证项目证据」· [`examples/`](https://github.com/twodog-tt/Golang-development-manual/tree/master/examples) |
 
     **DEX 协议综合演练**（可选深挖）：
@@ -39,7 +39,7 @@
 
 | 工程领域 | 内容与入口 | 篇数 |
 |---|---|---:|
-| **后端与系统工程** | [Go 语言与生产工程](topics/16-go-production-engineering/index.md) · [网络、数据库与中间件](topics/middleware/index.md) · [系统设计与架构](topics/03-system-design/index.md) | 133 |
+| **后端与系统工程** | [Go 语言与生产工程](topics/16-go-production-engineering/index.md) · [Java 语言与生产工程](topics/23-java-production-engineering/index.md) · [网络、数据库与中间件](topics/middleware/index.md) · [系统设计与架构](topics/03-system-design/index.md) | 149 |
 | **智能合约与协议开发** | [Solidity 与合约开发路线](topics/13-solidity-contracts/index.md) · [Foundry 项目与交付](topics/13-solidity-contracts/S-SOLID-09-foundry-project-delivery.md) · [签名授权与防重放](topics/13-solidity-contracts/S-SOLID-10-signature-authorization.md) | 14 |
 | **Web3 基础设施** | [区块链与 EVM 基础](topics/12-blockchain-web3/index.md) · [多链钱包与托管签名](topics/17-multichain-wallet/index.md) · [节点、RPC 与 Indexer](topics/19-node-rpc-staking/index.md) | 50 |
 | **交易与资金系统** | [CEX、DEX 与预测市场](topics/14-dex-cex-engineering/index.md) · [支付与稳定币](topics/18-web3-payments-stablecoin/index.md) · [量化交易工程](topics/22-quant-trading-engineering/index.md) | 51 |
@@ -66,6 +66,7 @@
 
 | 项目证据 | 知识入口 | 仓库实现 | 当前证据边界 |
 |----------|----------|----------|--------------|
+| Java 订单与资金预占 | [16 篇 Java 路线](topics/23-java-production-engineering/index.md) · [支付实战](topics/23-java-production-engineering/S-JAVA-15-payment-reservation-lab.md) | [java-payment](https://github.com/twodog-tt/Golang-development-manual/tree/master/examples/java-payment) | 12 项 JUnit、真实 PostgreSQL、回包丢失、持久 Inbox、JVM 崩溃恢复、Go 客户端与 JFR；本地 LABUSD，无真实渠道或 Kafka broker |
 | 智能合约开发与交付 | [合约开发路线](topics/13-solidity-contracts/index.md) · [资金托管实战](topics/13-solidity-contracts/S-SOLID-14-escrow-settlement-lab.md) | [contract-engineering](https://github.com/twodog-tt/Golang-development-manual/tree/master/examples/contract-engineering) | 本地单测/fuzz/不变量、ERC-4626、独立 UUPS 与 Anvil 部署/充值/退款；无真实资产或外部审计验收 |
 | 支付到 DeFi 端到端 | [交易网关](topics/19-node-rpc-staking/S-NODE-11-transaction-execution-gateway-lab.md) · [Indexer 查询](topics/19-node-rpc-staking/S-NODE-12-indexer-query-data-quality-lab.md) · [DeFi 接入](topics/14-dex-cex-engineering/S-EXCH-32-defi-protocol-integration-lab.md) | [onchain-execution](https://github.com/twodog-tt/Golang-development-manual/tree/master/examples/onchain-execution) | 接通 SIWE/钱包付款、Temporal、冻结与双资产账本、索引证据和通知；12 组端到端故障验证；另有 5 组人工核对/签名账户恢复验证 |
 | 稳定币支付与资金运营 | [流程](topics/18-web3-payments-stablecoin/S-PAY-08-temporal-money-workflows.md) · [钱包身份](topics/18-web3-payments-stablecoin/S-PAY-09-wallet-auth-siwe.md) · [SDK 联调](topics/18-web3-payments-stablecoin/S-PAY-10-go-typescript-web3-integration.md) · [渠道运营](topics/18-web3-payments-stablecoin/S-PAY-11-stablecoin-channel-operations.md) | [stablecoin-ops](https://github.com/twodog-tt/Golang-development-manual/tree/master/examples/stablecoin-ops) | 本地 PostgreSQL/Temporal、模拟渠道、进程中断与版本回放；不接真实资金 |
@@ -87,7 +88,7 @@ localnet/testnet ≠ 主网兼容。完整定义见
 
 | 工程领域 | 内容与入口 | 篇数 |
 |---|---|---:|
-| **后端与系统工程** | [Go 语言与生产工程](topics/16-go-production-engineering/index.md) · [网络、数据库与中间件](topics/middleware/index.md) · [系统设计与架构](topics/03-system-design/index.md) | 133 |
+| **后端与系统工程** | [Go 语言与生产工程](topics/16-go-production-engineering/index.md) · [Java 语言与生产工程](topics/23-java-production-engineering/index.md) · [网络、数据库与中间件](topics/middleware/index.md) · [系统设计与架构](topics/03-system-design/index.md) | 149 |
 | **智能合约与协议开发** | [Solidity 与合约开发路线](topics/13-solidity-contracts/index.md) · [Foundry 项目与交付](topics/13-solidity-contracts/S-SOLID-09-foundry-project-delivery.md) · [签名授权与防重放](topics/13-solidity-contracts/S-SOLID-10-signature-authorization.md) | 14 |
 | **Web3 基础设施** | [区块链与 EVM 基础](topics/12-blockchain-web3/index.md) · [多链钱包与托管签名](topics/17-multichain-wallet/index.md) · [节点、RPC 与 Indexer](topics/19-node-rpc-staking/index.md) | 50 |
 | **交易与资金系统** | [CEX、DEX 与预测市场](topics/14-dex-cex-engineering/index.md) · [支付与稳定币](topics/18-web3-payments-stablecoin/index.md) · [量化交易工程](topics/22-quant-trading-engineering/index.md) | 51 |

@@ -1,4 +1,4 @@
-# 5 年+ Go / Agent / Web3 工程学习路线
+# Go / Java / Agent / Web3 工程学习路线
 
 > 目标读者：有一定生产经验、希望系统补齐 **Go 生产工程 + 系统设计 + Web3 链上基建 / DEX / Agent 控制面** 的工程师。  
 > 用法：先从 **后端与系统工程、智能合约与协议开发、Web3 基础设施、交易与资金系统、AI 应用与 Agent 工程** 选择一个领域，再选下方学习计划；完整查阅见 [首页](./index.md) 与 [专题总索引](./topic-catalog.md)。
@@ -21,6 +21,16 @@
 完整清单、延展阅读与证据标签见
 [领域能力优先级](./topics/_meta/role-priority-matrix.md)；依赖关系见
 [领域知识图谱](./topics/_meta/p0-knowledge-graph.md)。
+
+## Java 语言与生产工程路线
+
+从 [16 篇 Java 路线](topics/23-java-production-engineering/index.md)直接进入，无需先完成 Go 轨道。
+金额/集合 → JVM与诊断 → JMM/线程池/虚拟线程 → DI/AOP/事务 → 数据与消息 →
+[支付订单与资金预占](topics/23-java-production-engineering/S-JAVA-15-payment-reservation-lab.md) → 双JDK交付。
+Go 工程师可先读[跨语言契约](topics/23-java-production-engineering/S-JAVA-14-go-java-contracts-migration.md)，再沿实战查找机制差异。
+
+实践标准：在 JDK 25 和21各跑一次完整 harness，验证并发不超支、事务故障不留半笔事实、
+提交回包未知时按原键恢复、JVM真崩溃后事件重投且本地通知不重复；能说明每项证据的边界。
 
 ## 智能合约开发路线
 

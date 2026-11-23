@@ -9,6 +9,7 @@ from playwright.sync_api import sync_playwright, expect
 ARTICLE = "/topics/18-web3-payments-stablecoin/S-PAY-07-postgresql-double-entry-ledger-lab/"
 OUTBOX = "/topics/middleware/distributed/S-DIST-06-outbox-inbox-fault-lab/"
 CONTRACT_MODULE = "/topics/13-solidity-contracts/"
+JAVA_MODULE = "/topics/23-java-production-engineering/"
 
 
 def check(base, release, output):
@@ -155,13 +156,48 @@ def check(base, release, output):
                 expect(page.get_by_role("heading", name=re.compile(r"^" + re.escape(domain) + r"（\d+ 篇）"))).to_be_visible()
             page.screenshot(path=str(output / "five-domain-catalog.png"), full_page=True)
 
+            page.goto("/", wait_until="domcontentloaded")
+            backend = page.locator(".library-track").filter(has_text="后端与系统工程")
+            backend.get_by_role("link", name="Java 语言与生产工程", exact=True).click()
+            expect(page).to_have_url(base.rstrip("/") + JAVA_MODULE)
+            expect(page.locator(".md-content h1")).to_contain_text("23 Java 语言与生产工程")
+            expect(page.locator(".md-content")).to_contain_text("16 篇")
+            java_topics = [topic for topic in topics_data["topics"] if topic["id"].startswith("S-JAVA-")]
+            assert {topic["id"] for topic in java_topics} == {f"S-JAVA-{n:02d}" for n in range(1, 17)}, "Incomplete Java module"
+            for topic in java_topics:
+                article_path = "/" + topic["url"]
+                response = page.goto(article_path, wait_until="domcontentloaded")
+                assert response.status == 200, topic["id"]
+                expect(page.locator(".library-article h1")).to_contain_text(topic["title"].split("：", 1)[0])
+                expect(page.locator(".library-article")).to_contain_text("30 秒版")
+                expect(page.locator(".library-shelf.md-nav__item--active > .library-shelf-title")).to_have_text("后端与系统工程")
+                assert page.locator('.library-nav a[aria-current="page"]').evaluate("link => link.href") == base.rstrip("/") + article_path
+                assert page.locator('link[rel="canonical"]').get_attribute("href") == base.rstrip("/") + article_path
+            page.screenshot(path=str(output / "java-article.png"))
+            for term, slug in [("虚拟线程", "S-JAVA-07-virtual-threads-cancellation"),
+                               ("Spring 事务", "S-JAVA-09-spring-transactions"),
+                               ("JFR", "S-JAVA-04-jvm-diagnostics-jfr"),
+                               ("资金预占", "S-JAVA-15-payment-reservation-lab")]:
+                page.get_by_role("button", name="搜索知识库", exact=True).click()
+                query.fill(term)
+                result = results.locator('a[href*="' + slug + '/"]').first
+                expect(result).to_be_visible()
+                result.click()
+                page.wait_for_url("**" + JAVA_MODULE + slug + "/**")
+
+            page.goto("/topic-catalog/", wait_until="domcontentloaded")
+            catalog_java = page.locator('.md-content table a[href$="topics/23-java-production-engineering/"]')
+            expect(catalog_java).to_be_visible()
+            catalog_java.click()
+            expect(page).to_have_url(base.rstrip("/") + JAVA_MODULE)
+
             contract_shelf = page.locator(".library-shelf").filter(has_text="智能合约与协议开发")
             if not contract_shelf.locator(":scope > input").is_checked():
                 contract_shelf.locator(":scope > .library-shelf-title").click()
             module_toggle = contract_shelf.locator('input[id^="library_2_"]').first
             if not module_toggle.is_checked():
                 contract_shelf.locator('label.md-nav__link[for="' + module_toggle.get_attribute("id") + '"]').click()
-            contract_shelf.locator('a[href$="' + CONTRACT_MODULE + '"]').click()
+            contract_shelf.locator('a[href$="13-solidity-contracts/"]').click()
             expect(page).to_have_url(base.rstrip("/") + CONTRACT_MODULE)
             expect(page.get_by_role("heading", name="13 Solidity 与合约工程")).to_be_visible()
             expect(page.locator(".md-content")).to_contain_text("14 篇")
@@ -212,6 +248,21 @@ def check(base, release, output):
             expect(page.locator(".library-article h1")).to_contain_text("智能合约实战")
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Mobile article overflow"
             page.screenshot(path=str(output / "mobile-contract.png"))
+
+            page.goto("/", wait_until="domcontentloaded")
+            page.locator(".library-menu").click()
+            backend_shelf = page.locator(".library-shelf").filter(has_text="后端与系统工程")
+            if not backend_shelf.locator(":scope > input").is_checked():
+                backend_shelf.locator(":scope > .library-shelf-title").click()
+            java_module = backend_shelf.locator("li.md-nav__item--nested").filter(
+                has=page.locator('a[href$="' + JAVA_MODULE.lstrip("/") + '"]')).first
+            toggle = java_module.locator(":scope > input")
+            if not toggle.is_checked():
+                java_module.locator('label.md-nav__link[for="' + toggle.get_attribute("id") + '"]').click()
+            java_module.locator('a[href*="S-JAVA-15-payment-reservation-lab/"]').click()
+            expect(page.locator(".library-article h1")).to_contain_text("Java 支付实战")
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Mobile Java article overflow"
+            page.screenshot(path=str(output / "mobile-java.png"))
             assert not errors, "Browser script errors: " + str(errors)
             (output / "result.json").write_text(json.dumps({
                 "result": "passed", "release": release,
@@ -223,7 +274,8 @@ def check(base, release, output):
                            "quant_chinese_search", "quant_backtest_search", "quant_execution_search", "quant_risk_search",
                            "five_domain_home", "five_domain_sidebar", "five_domain_catalog", "contract_module",
                            "six_contract_articles", "contract_canonicals", "contract_sidebar_active", "contract_search",
-                           "mobile_home", "mobile_sidebar", "mobile_contract"],
+                           "mobile_home", "mobile_sidebar", "mobile_contract", "java_home_entry", "java_module",
+                           "sixteen_java_articles", "java_canonicals", "java_sidebar_active", "java_search", "mobile_java"],
             }, indent=2) + "\n")
             print("Production browser checks passed: " + release)
         except Exception:

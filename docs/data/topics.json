@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "generated_at": "2026-11-19T08:01:06Z",
-  "count": 263,
+  "generated_at": "2026-11-23T06:30:48Z",
+  "count": 279,
   "roles": [
     {
       "key": "senior_go_backend",
@@ -3787,6 +3787,422 @@
         "reproducibility": "explanation_only",
         "volatility": "stable",
         "reviewed_at": "2026-08-13"
+      }
+    },
+    {
+      "id": "S-JAVA-01",
+      "title": "Java 类型、集合与金额建模",
+      "frequency": 5,
+      "module": "23 Java 语言与生产工程",
+      "module_key": "java_production_engineering",
+      "resume_focus": false,
+      "url": "topics/23-java-production-engineering/S-JAVA-01-type-system-collections-money/",
+      "prompt": "先定义值的含义，再选择 Java 类型。资金接口用十进制字符串表达原子单位；业务对象保持不可变，集合键遵守稳定的 equality/hashCode。`record`、泛型和线程安全集合都不能替代业务不变量。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "deterministic_test",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-23"
+      }
+    },
+    {
+      "id": "S-JAVA-02",
+      "title": "JVM 类加载、字节码与 JIT 热身",
+      "frequency": 4,
+      "module": "23 Java 语言与生产工程",
+      "module_key": "java_production_engineering",
+      "resume_focus": false,
+      "url": "topics/23-java-production-engineering/S-JAVA-02-jvm-classloading-jit/",
+      "prompt": "Java 源码先编译成字节码，HotSpot 执行时再解释或编译热点。类加载、初始化、JIT 和依赖版本分别解释不同故障；发布前必须把冷启动与稳定运行分开测量。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "explanation_only",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-23"
+      }
+    },
+    {
+      "id": "S-JAVA-03",
+      "title": "JVM 内存、GC 与容器预算",
+      "frequency": 4,
+      "module": "23 Java 语言与生产工程",
+      "module_key": "java_production_engineering",
+      "resume_focus": false,
+      "url": "topics/23-java-production-engineering/S-JAVA-03-jvm-memory-gc-containers/",
+      "prompt": "`-Xmx` 只约束 Java 堆。容器还要容纳元空间、代码缓存、线程栈、直接内存及 native 库；先识别内存增长与暂停的来源，再选择收集器和参数。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "explanation_only",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-23"
+      }
+    },
+    {
+      "id": "S-JAVA-04",
+      "title": "JVM 诊断实战：线程、NMT 与 JFR",
+      "frequency": 5,
+      "module": "23 Java 语言与生产工程",
+      "module_key": "java_production_engineering",
+      "resume_focus": false,
+      "url": "topics/23-java-production-engineering/S-JAVA-04-jvm-diagnostics-jfr/",
+      "prompt": "先用时间线判断慢在执行、排队还是等待，再选择线程 dump、NMT、JFR。诊断文件存在只证明采集成功；根因判断还需要代表性负载、事件和业务指标互相印证。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "integration_harness",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-23"
+      }
+    },
+    {
+      "id": "S-JAVA-05",
+      "title": "Java 内存模型、锁与并发不变量",
+      "frequency": 5,
+      "module": "23 Java 语言与生产工程",
+      "module_key": "java_production_engineering",
+      "resume_focus": false,
+      "url": "topics/23-java-production-engineering/S-JAVA-05-memory-model-locks/",
+      "prompt": "happens-before 说明一个线程的动作怎样可靠地被另一个线程观察到；volatile 不能让复合操作自动原子化。先界定要保护的状态，再选锁、原子操作或不可变发布。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "deterministic_test",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-23"
+      }
+    },
+    {
+      "id": "S-JAVA-06",
+      "title": "线程池、CompletableFuture 与截止时间",
+      "frequency": 4,
+      "module": "23 Java 语言与生产工程",
+      "module_key": "java_production_engineering",
+      "resume_focus": false,
+      "url": "topics/23-java-production-engineering/S-JAVA-06-executors-completablefuture/",
+      "prompt": "线程池管理执行资源，队列管理等待，Future 管理结果。等待超时不代表任务停止；给每层设置有界预算，并把取消传递到真正执行 I/O 的组件。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "deterministic_test",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-23"
+      }
+    },
+    {
+      "id": "S-JAVA-07",
+      "title": "虚拟线程、资源限流与协作取消",
+      "frequency": 5,
+      "module": "23 Java 语言与生产工程",
+      "module_key": "java_production_engineering",
+      "resume_focus": false,
+      "url": "topics/23-java-production-engineering/S-JAVA-07-virtual-threads-cancellation/",
+      "prompt": "虚拟线程降低等待型任务占用平台线程的成本，不增加数据库连接或 CPU。逐任务创建虚拟线程，同时在稀缺资源前限流，并确保超时、中断和资源归还的路径可验证。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "deterministic_test",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-23"
+      }
+    },
+    {
+      "id": "S-JAVA-08",
+      "title": "Spring 依赖注入、自动配置与 AOP 边界",
+      "frequency": 4,
+      "module": "23 Java 语言与生产工程",
+      "module_key": "java_production_engineering",
+      "resume_focus": false,
+      "url": "topics/23-java-production-engineering/S-JAVA-08-spring-di-aop/",
+      "prompt": "Spring 容器负责组装对象与生命周期，AOP 代理在调用边界加入事务等行为。先画清对象依赖和真实调用路径，再判断某个注解是否生效。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "integration_harness",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-23"
+      }
+    },
+    {
+      "id": "S-JAVA-09",
+      "title": "Spring 事务：代理、回滚与资金一致性",
+      "frequency": 5,
+      "module": "23 Java 语言与生产工程",
+      "module_key": "java_production_engineering",
+      "resume_focus": false,
+      "url": "topics/23-java-production-engineering/S-JAVA-09-spring-transactions/",
+      "prompt": "`@Transactional` 的保障来自真实代理、事务管理器和数据库连接共同参与。订单、余额和 Outbox 要在同一事务提交；异常规则、线程切换与外部调用不能靠注解自动补齐。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "integration_harness",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-23"
+      }
+    },
+    {
+      "id": "S-JAVA-10",
+      "title": "Spring Web：校验、错误契约与商户隔离",
+      "frequency": 4,
+      "module": "23 Java 语言与生产工程",
+      "module_key": "java_production_engineering",
+      "resume_focus": false,
+      "url": "topics/23-java-production-engineering/S-JAVA-10-spring-web-validation-security/",
+      "prompt": "校验回答“输入是否符合契约”，认证回答“是谁”，授权回答“能操作哪条事实”。三者必须独立成立；接口不能相信调用者自己传来的 merchantId。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "integration_harness",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-23"
+      }
+    },
+    {
+      "id": "S-JAVA-11",
+      "title": "Java 数据接入：JDBC、MyBatis、JPA 与连接池",
+      "frequency": 4,
+      "module": "23 Java 语言与生产工程",
+      "module_key": "java_production_engineering",
+      "resume_focus": false,
+      "url": "topics/23-java-production-engineering/S-JAVA-11-jdbc-mybatis-jpa/",
+      "prompt": "JDBC、MyBatis、JPA 改变映射与开发方式，不改变数据库隔离和锁的成本。先把 SQL、事务范围、查询数量与连接预算弄清楚，再决定抽象层。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "integration_harness",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-23"
+      }
+    },
+    {
+      "id": "S-JAVA-12",
+      "title": "Java 消息接入：Kafka、Outbox 与 Inbox",
+      "frequency": 4,
+      "module": "23 Java 语言与生产工程",
+      "module_key": "java_production_engineering",
+      "resume_focus": false,
+      "url": "topics/23-java-production-engineering/S-JAVA-12-kafka-outbox-inbox/",
+      "prompt": "本地事务先提交业务与 Outbox，发布器至少一次发送，消费者用 Inbox 与本地副作用原子提交。发送成功与确认落库之间必然存在故障窗口，必须允许重投并验证去重。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "integration_harness",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-23"
+      }
+    },
+    {
+      "id": "S-JAVA-13",
+      "title": "Java 可观测、健康检查与优雅停机",
+      "frequency": 4,
+      "module": "23 Java 语言与生产工程",
+      "module_key": "java_production_engineering",
+      "resume_focus": false,
+      "url": "topics/23-java-production-engineering/S-JAVA-13-observability-graceful-shutdown/",
+      "prompt": "健康检查回答能否接流量，指标回答系统如何运行，业务对账回答事实是否正确。停机则要停止新任务、处理在途工作、释放资源并保留可恢复的持久化状态。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "integration_harness",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-23"
+      }
+    },
+    {
+      "id": "S-JAVA-14",
+      "title": "Go 与 Java 协作：接口契约与渐进迁移",
+      "frequency": 4,
+      "module": "23 Java 语言与生产工程",
+      "module_key": "java_production_engineering",
+      "resume_focus": false,
+      "url": "topics/23-java-production-engineering/S-JAVA-14-go-java-contracts-migration/",
+      "prompt": "跨语言协作先对齐金额、身份、幂等、错误和超时语义，再讨论序列化框架。迁移期间保留单一写入所有者，禁止用双写把同一笔业务意图变成两笔资金操作。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "integration_harness",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-23"
+      }
+    },
+    {
+      "id": "S-JAVA-15",
+      "title": "Java 支付实战：订单、资金预占与故障恢复",
+      "frequency": 5,
+      "module": "23 Java 语言与生产工程",
+      "module_key": "java_production_engineering",
+      "resume_focus": false,
+      "url": "topics/23-java-production-engineering/S-JAVA-15-payment-reservation-lab/",
+      "prompt": "以一个完整本地服务验证支付工程的核心边界：幂等订单、并发预占、单一终态、订单/余额/Outbox 原子提交，以及未知回包和进程崩溃后的恢复。所有金额都是本地 LABUSD 原子单位。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "integration_harness",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-23"
+      }
+    },
+    {
+      "id": "S-JAVA-16",
+      "title": "Java 工程交付：构建、测试与兼容门禁",
+      "frequency": 4,
+      "module": "23 Java 语言与生产工程",
+      "module_key": "java_production_engineering",
+      "resume_focus": false,
+      "url": "topics/23-java-production-engineering/S-JAVA-16-build-test-delivery/",
+      "prompt": "固定构建入口、记录实际依赖和运行版本，让单测、真实数据库集成、故障恢复与双 JDK 验证各自证明对应行为。构建成功不能自动替代运行兼容或生产验收。",
+      "role_priorities": {
+        "senior_go_backend": "p2",
+        "ai_agent_platform": "p2",
+        "wallet_custody": "p2",
+        "payments_stablecoin": "p2",
+        "node_rpc_indexer": "p2",
+        "exchange_engineering": "p2",
+        "staff_architect": "p2",
+        "quantitative_development": "p2"
+      },
+      "evidence": {
+        "basis": "source_anchored",
+        "reproducibility": "integration_harness",
+        "volatility": "version_sensitive",
+        "reviewed_at": "2026-11-23"
       }
     },
     {

@@ -569,6 +569,115 @@ p0:
       file: 19-node-rpc-staking/S-NODE-06-node-operations-runbook.md
 
 p1:
+  java_production_engineering:
+    - id: S-JAVA-01
+      title: Java 类型、集合与金额建模
+      frequency: 5
+      status: published
+      file: 23-java-production-engineering/S-JAVA-01-type-system-collections-money.md
+      code_refs:
+      - examples/java-payment
+    - id: S-JAVA-02
+      title: JVM 类加载、字节码与 JIT 热身
+      frequency: 4
+      status: published
+      file: 23-java-production-engineering/S-JAVA-02-jvm-classloading-jit.md
+    - id: S-JAVA-03
+      title: JVM 内存、GC 与容器预算
+      frequency: 4
+      status: published
+      file: 23-java-production-engineering/S-JAVA-03-jvm-memory-gc-containers.md
+    - id: S-JAVA-04
+      title: JVM 诊断实战：线程、NMT 与 JFR
+      frequency: 5
+      status: published
+      file: 23-java-production-engineering/S-JAVA-04-jvm-diagnostics-jfr.md
+      code_refs:
+      - examples/java-payment
+    - id: S-JAVA-05
+      title: Java 内存模型、锁与并发不变量
+      frequency: 5
+      status: published
+      file: 23-java-production-engineering/S-JAVA-05-memory-model-locks.md
+      code_refs:
+      - examples/java-payment
+    - id: S-JAVA-06
+      title: 线程池、CompletableFuture 与截止时间
+      frequency: 4
+      status: published
+      file: 23-java-production-engineering/S-JAVA-06-executors-completablefuture.md
+      code_refs:
+      - examples/java-payment
+    - id: S-JAVA-07
+      title: 虚拟线程、资源限流与协作取消
+      frequency: 5
+      status: published
+      file: 23-java-production-engineering/S-JAVA-07-virtual-threads-cancellation.md
+      code_refs:
+      - examples/java-payment
+    - id: S-JAVA-08
+      title: Spring 依赖注入、自动配置与 AOP 边界
+      frequency: 4
+      status: published
+      file: 23-java-production-engineering/S-JAVA-08-spring-di-aop.md
+      code_refs:
+      - examples/java-payment
+    - id: S-JAVA-09
+      title: Spring 事务：代理、回滚与资金一致性
+      frequency: 5
+      status: published
+      file: 23-java-production-engineering/S-JAVA-09-spring-transactions.md
+      code_refs:
+      - examples/java-payment
+    - id: S-JAVA-10
+      title: Spring Web：校验、错误契约与商户隔离
+      frequency: 4
+      status: published
+      file: 23-java-production-engineering/S-JAVA-10-spring-web-validation-security.md
+      code_refs:
+      - examples/java-payment
+    - id: S-JAVA-11
+      title: Java 数据接入：JDBC、MyBatis、JPA 与连接池
+      frequency: 4
+      status: published
+      file: 23-java-production-engineering/S-JAVA-11-jdbc-mybatis-jpa.md
+      code_refs:
+      - examples/java-payment
+    - id: S-JAVA-12
+      title: Java 消息接入：Kafka、Outbox 与 Inbox
+      frequency: 4
+      status: published
+      file: 23-java-production-engineering/S-JAVA-12-kafka-outbox-inbox.md
+      code_refs:
+      - examples/java-payment
+    - id: S-JAVA-13
+      title: Java 可观测、健康检查与优雅停机
+      frequency: 4
+      status: published
+      file: 23-java-production-engineering/S-JAVA-13-observability-graceful-shutdown.md
+      code_refs:
+      - examples/java-payment
+    - id: S-JAVA-14
+      title: Go 与 Java 协作：接口契约与渐进迁移
+      frequency: 4
+      status: published
+      file: 23-java-production-engineering/S-JAVA-14-go-java-contracts-migration.md
+      code_refs:
+      - examples/java-payment
+    - id: S-JAVA-15
+      title: Java 支付实战：订单、资金预占与故障恢复
+      frequency: 5
+      status: published
+      file: 23-java-production-engineering/S-JAVA-15-payment-reservation-lab.md
+      code_refs:
+      - examples/java-payment
+    - id: S-JAVA-16
+      title: Java 工程交付：构建、测试与兼容门禁
+      frequency: 4
+      status: published
+      file: 23-java-production-engineering/S-JAVA-16-build-test-delivery.md
+      code_refs:
+      - examples/java-payment
   middleware:
     mysql:
       - id: S-DB-01

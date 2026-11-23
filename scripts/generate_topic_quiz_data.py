@@ -17,6 +17,7 @@ TOPICS_DIR = ROOT / "docs/topics"
 OUT_PATH = ROOT / "docs/data/topics.json"
 
 MODULE_LABELS: dict[str, str] = {
+    "java_production_engineering": "23 Java 语言与生产工程",
     "concurrency": "01 并发与运行时",
     "memory_gc": "02 内存与 GC",
     "system_design": "03 系统设计",

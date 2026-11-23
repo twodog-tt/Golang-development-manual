@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+  "compile_release": 21,
+  "spring_boot": "4.2.0",
+  "postgres_image": "postgres:17-alpine",
+  "postgres_image_id": "sha256:25a89970a83255ae96484d709005bb35aa71f7455f941bc1634514f31c5d5c62",
+  "source_sha256": "835994daceb994bd12163933dd3b0559f85ba32715edb851c17377dbdeb1b15b",
+  "junit": {
+    "cn.wenyi.knowledge.payment.LanguageConcurrencyTest": 6,
+    "cn.wenyi.knowledge.payment.PaymentIT": 6
+  },
+  "scenarios": [
+    "unit_and_real_postgresql_integration_no_skips",
+    "http_canonical_amount_auth_tenant_and_concurrent_idempotency",
+    "committed_order_response_timeout_query_and_same_key_recovery",
+    "durable_inbox_lost_receipt_redelivery_payload_conflict_and_single_effect",
+    "real_jvm_crash_after_consumer_commit_and_lease_recovery",
+    "real_go_client_create_and_query_string_amount_contract",
+    "real_jcmd_thread_nmt_and_jfr_capture",
+    "account_conservation_after_fault_recovery",
+    "sigterm_process_shutdown_within_budget"
+  ],
+  "diagnostic_bytes": {
+    "threads": 24800,
+    "native_memory": 4707,
+    "jfr": 411550
+  },
+  "cleanup": "own JVM, receiver and PostgreSQL container/volume removed",
+  "boundaries": [
+    "Local LABUSD model; no payment provider or external funds",
+    "HTTP Outbox fixture; no Kafka broker",
+    "SQLite notifications are local effects, not email delivery",
+    "SIGTERM check does not simulate an orchestrator rolling update"
+  ]
+}

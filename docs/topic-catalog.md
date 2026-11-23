@@ -1,20 +1,21 @@
 # 专题索引
 
-> 全库 **263 篇**。首页、侧栏和本页统一按五个工程领域组织；难度与学习顺序见各模块路线。
+> 全库 **279 篇**。首页、侧栏和本页统一按五个工程领域组织；难度与学习顺序见各模块路线。
 
 > [概念地图](maps/index.md) · [学习路线](learning-path-senior.md) · [领域能力与证据](topics/_meta/role-priority-matrix.md)
 
 <!-- 领域表由 scripts/generate_nav_pages.py 从 navigation.yaml + topics.yaml 生成。 -->
 
-## 后端与系统工程（133 篇）
+## 后端与系统工程（149 篇）
 
-Go、网络、数据库、分布式系统与云原生，构建可恢复的生产系统。
+Go、Java、网络、数据库、分布式系统与云原生，构建可恢复的生产系统。
 
 | 模块 | 篇数 | 入口 |
 |------|------|------|
 | 01 并发与运行时 | 20 | [阅读](topics/01-runtime-concurrency/index.md) |
 | 02 内存与 GC | 15 | [阅读](topics/02-memory-gc/index.md) |
 | 16 Go 生产工程 | 6 | [阅读](topics/16-go-production-engineering/index.md) |
+| 23 Java 语言与生产工程 | 16 | [阅读](topics/23-java-production-engineering/index.md) |
 | 08 编码练习 | 7 | [阅读](topics/08-coding-senior/index.md) |
 | 06 网络与服务治理 | 7 | [阅读](topics/06-network-governance/index.md) |
 | 中间件与数据库 | 28 | [阅读](topics/middleware/index.md) |
@@ -66,7 +67,7 @@ Solidity、资产规则、签名权限、协议会计与安全测试，完成合
 
 ## 领域阅读入口
 
-1. **后端与系统工程**：[Go 语言与生产工程](topics/16-go-production-engineering/index.md) · [网络、数据库与中间件](topics/middleware/index.md) · [系统设计与架构](topics/03-system-design/index.md) · [云原生与交付](topics/09-cloud-native/index.md)。
+1. **后端与系统工程**：[Go 语言与生产工程](topics/16-go-production-engineering/index.md) · [Java 语言与生产工程](topics/23-java-production-engineering/index.md) · [网络、数据库与中间件](topics/middleware/index.md) · [系统设计与架构](topics/03-system-design/index.md) · [云原生与交付](topics/09-cloud-native/index.md)。
 2. **智能合约与协议开发**：[Solidity 与合约开发路线](topics/13-solidity-contracts/index.md) · [Foundry 项目与交付](topics/13-solidity-contracts/S-SOLID-09-foundry-project-delivery.md) · [签名授权与防重放](topics/13-solidity-contracts/S-SOLID-10-signature-authorization.md) · [资金托管与结算实战](topics/13-solidity-contracts/S-SOLID-14-escrow-settlement-lab.md)。
 3. **Web3 基础设施**：[区块链与 EVM 基础](topics/12-blockchain-web3/index.md) · [多链钱包与托管签名](topics/17-multichain-wallet/index.md) · [节点、RPC 与 Indexer](topics/19-node-rpc-staking/index.md) · [共识与安全工程](topics/20-protocol-consensus-security/index.md)。
 4. **交易与资金系统**：[CEX、DEX 与预测市场](topics/14-dex-cex-engineering/index.md) · [支付与稳定币](topics/18-web3-payments-stablecoin/index.md) · [量化交易工程](topics/22-quant-trading-engineering/index.md) · [资金链路概念地图](maps/exchange-funds.md)。

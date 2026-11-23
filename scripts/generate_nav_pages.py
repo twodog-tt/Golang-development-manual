@@ -35,6 +35,7 @@ DIR_TITLES: dict[str, str] = {
     "19-node-rpc-staking": "19 节点、RPC 与 Staking",
     "20-protocol-consensus-security": "20 协议、共识与安全",
     "21-security-engineering": "21 Web3 安全工程",
+    "23-java-production-engineering": "23 Java 语言与生产工程",
     "22-quant-trading-engineering": "22 量化交易工程",
     "middleware": "中间件与数据库",
     "middleware/mysql": "MySQL",
@@ -79,6 +80,23 @@ ROOT_PAGES = """nav:
 # 仅影响侧栏展示；正文 H1、搜索索引与专题标题继续使用完整 title。
 # 优先覆盖篇数多、术语长、在窄侧栏中容易超过两行的模块。
 COMPACT_NAV_TITLES: dict[str, str] = {
+    "S-JAVA-01": "类型 / 集合 / 金额",
+    "S-JAVA-02": "类加载 / 字节码 / JIT",
+    "S-JAVA-03": "内存 / GC / 容器预算",
+    "S-JAVA-04": "JVM 诊断与 JFR",
+    "S-JAVA-05": "内存模型 / 锁 / 不变量",
+    "S-JAVA-06": "线程池 / Future / 截止时间",
+    "S-JAVA-07": "虚拟线程 / 限流 / 取消",
+    "S-JAVA-08": "Spring DI / AOP / 自动配置",
+    "S-JAVA-09": "Spring 事务与资金一致性",
+    "S-JAVA-10": "Web 校验与商户隔离",
+    "S-JAVA-11": "JDBC / ORM / 连接池",
+    "S-JAVA-12": "Kafka / Outbox / Inbox",
+    "S-JAVA-13": "可观测 / 健康 / 优雅停机",
+    "S-JAVA-14": "Go / Java 契约与迁移",
+    "S-JAVA-15": "订单与资金预占实战",
+    "S-JAVA-16": "构建 / 测试 / 双 JDK 交付",
+
     "S-SOLID-09": "Foundry 项目与交付",
     "S-SOLID-10": "签名授权 / Nonce / Permit",
     "S-SOLID-11": "权限 / 多签 / 时间锁",

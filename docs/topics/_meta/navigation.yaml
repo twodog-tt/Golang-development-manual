@@ -3,11 +3,12 @@ domains:
   - key: backend
     title: 后端与系统工程
     label: BACKEND
-    description: Go、网络、数据库、分布式系统与云原生，构建可恢复的生产系统。
+    description: Go、Java、网络、数据库、分布式系统与云原生，构建可恢复的生产系统。
     modules:
       - 01-runtime-concurrency
       - 02-memory-gc
       - 16-go-production-engineering
+      - 23-java-production-engineering
       - 08-coding-senior
       - 06-network-governance
       - middleware
@@ -18,6 +19,7 @@ domains:
       - 07-engineering-leadership
     links:
       - {title: Go 语言与生产工程, file: topics/16-go-production-engineering/index.md}
+      - {title: Java 语言与生产工程, file: topics/23-java-production-engineering/index.md}
       - {title: 网络、数据库与中间件, file: topics/middleware/index.md}
       - {title: 系统设计与架构, file: topics/03-system-design/index.md}
       - {title: 云原生与交付, file: topics/09-cloud-native/index.md}

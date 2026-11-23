@@ -13,7 +13,45 @@ permissions:
   contents: write
 
 jobs:
+  java:
+    name: Java ${{ matrix.java }} payment lab
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['21', '25']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+          cache-dependency-path: examples/java-payment/pom.xml
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.2'
+          cache: false
+      - name: Verify real PostgreSQL, JVM crash recovery and Go contract
+        run: |
+          docker pull postgres:17-alpine
+          python3 examples/java-payment/verify.py --report /tmp/java-payment-ci/result.json
+      - name: Save Java verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-payment-${{ matrix.java }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/java-payment-ci/
+            examples/java-payment/target/surefire-reports/
+            examples/java-payment/target/failsafe-reports/
+            examples/java-payment/.run/last-failed-java.log
+          if-no-files-found: ignore
+          retention-days: 14
+
   deploy:
+    needs: java
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 20

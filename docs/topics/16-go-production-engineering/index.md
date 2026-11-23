@@ -19,6 +19,8 @@
 
 ## 交叉题目
 
+- [Java 语言与生产工程](../23-java-production-engineering/index.md)：同属后端与系统工程，可独立学习。
+- [Go 与 Java 接口契约](../23-java-production-engineering/S-JAVA-14-go-java-contracts-migration.md)：金额、幂等、超时与单写迁移，配套真实 Go 客户端。
 - [S-CODE-06 Singleflight](../08-coding-senior/S-CODE-06-singleflight-cache.md)
 - [S-CODE-07 有界批处理执行器](../08-coding-senior/S-CODE-07-bounded-batch-executor.md)
 - [S-NET-06 Linux FD、epoll 与 netpoll](../06-network-governance/S-NET-06-linux-fd-epoll-netpoll.md)

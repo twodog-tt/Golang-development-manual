@@ -2,6 +2,8 @@
 
 | 文档 ID | 文档 | 代码路径 | 说明 |
 |-------|------|----------|------|
+| S-JAVA-01 / 05 / 06 / 07 | Java语言与并发 | `examples/java-payment/src/test/` | 金额/集合、发布、线程池、虚拟线程与取消 |
+| S-JAVA-04 / 08～16 | [Java支付实战](../23-java-production-engineering/S-JAVA-15-payment-reservation-lab.md) | `examples/java-payment/` | PostgreSQL事务、HTTP故障、持久Inbox、真JVM崩溃、Go客户端与诊断；Kafka/JPA等边界见正文 |
 | S-CONC-05, S-CONC-06 | Channel | `basis/channel/main.go` | 无缓冲/有缓冲 channel |
 | S-CONC-08, S-CONC-11 | Mutex / WaitGroup | `basis/sync/main.go` | Mutex vs atomic |
 | S-CONC-01~04, S-CONC-16 | Goroutine | `basis/goroutine/main.go` | WaitGroup、任务调度 |

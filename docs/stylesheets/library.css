@@ -288,7 +288,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .md-typeset .library-track h2 { font-size: 23px; }
   .library-discovery { grid-template-columns: 1fr; gap: 28px; }
   .library-learning { border-left: 0; border-top: 1px solid var(--library-line); padding: 23px 0 0; }
-  .md-typeset .library-learning ol { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin-left: 24px; }
+  .md-typeset .library-learning ol { display: grid; grid-template-columns: repeat(2,1fr); gap: 32px; margin-left: 24px; }
   .library-article-row { grid-template-columns: 48px minmax(160px,1fr) minmax(100px,1.1fr) 76px 16px; }
   .library-article-row p { display: -webkit-box; }
   .md-content__inner { margin: 0 24px 40px; }

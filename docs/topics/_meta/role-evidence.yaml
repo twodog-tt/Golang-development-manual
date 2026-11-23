@@ -8,7 +8,7 @@
 # topics.yaml 中原有 p0/p1/p2 仅为历史兼容分组，不再代表所有岗位的统一顺序。
 
 schema_version: 1
-updated_at: "2026-11-08"
+updated_at: "2026-11-23"
 reviewed_at: "2026-08-13" # Old articles retain their last review date; new articles override in frontmatter.
 default_priority: p2
 priority_precedence: [p0, p1, p2]
@@ -760,6 +760,10 @@ evidence:
       - explanation_only
     derive_illustrative_artifact_from_nonempty_code_refs: true
     deterministic_test:
+      - S-JAVA-01
+      - S-JAVA-05
+      - S-JAVA-06
+      - S-JAVA-07
       - S-SOLID-06
       - S-SOLID-10
       - S-SOLID-11
@@ -802,6 +806,16 @@ evidence:
       - S-AI-07
       - S-AI-11
     integration_harness:
+      - S-JAVA-04
+      - S-JAVA-08
+      - S-JAVA-09
+      - S-JAVA-10
+      - S-JAVA-11
+      - S-JAVA-12
+      - S-JAVA-13
+      - S-JAVA-14
+      - S-JAVA-15
+      - S-JAVA-16
       - S-SOLID-09
       - S-SOLID-14
       - S-NODE-11
@@ -831,6 +845,7 @@ evidence:
   volatility:
     default: stable
     version_sensitive_prefixes:
+      - S-JAVA-
       - S-AI-
       - S-BC-
       - S-SOLID-

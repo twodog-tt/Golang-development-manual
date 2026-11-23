@@ -52,6 +52,11 @@ const send = message => new Promise((done, reject) => {
     ['资金托管', 'S-SOLID-14-escrow-settlement-lab/'],
     ['EIP-712', 'S-SOLID-10-signature-authorization/'],
     ['ERC-4626', 'S-SOLID-12-protocol-accounting-invariants/'],
+    ['Java', 'S-JAVA-15-payment-reservation-lab/'],
+    ['虚拟线程', 'S-JAVA-07-virtual-threads-cancellation/'],
+    ['Spring 事务', 'S-JAVA-09-spring-transactions/'],
+    ['JFR', 'S-JAVA-04-jvm-diagnostics-jfr/'],
+    ['资金预占', 'S-JAVA-15-payment-reservation-lab/'],
   ];
   const checks = [];
   for (const [query, target] of queries) {

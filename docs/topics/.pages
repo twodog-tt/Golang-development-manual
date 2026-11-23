@@ -4,6 +4,7 @@ nav:
     - 01-runtime-concurrency
     - 02-memory-gc
     - 16-go-production-engineering
+    - 23-java-production-engineering
     - 08-coding-senior
     - 06-network-governance
     - middleware
